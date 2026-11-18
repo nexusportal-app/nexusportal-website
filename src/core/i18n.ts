@@ -13,6 +13,8 @@ export const formatPrice = (n: number) => {
   return '$' + formatLargeNumber(n)
 }
 
+export type Message = typeof m
+
 export const m = {
   // desc: 'The next generation of data collection & management software.',
   title: appName,
@@ -37,6 +39,7 @@ export const m = {
   privacyPolicy: 'Privacy Policy',
   termOfService: 'Terms of Service',
   blog: 'Resources',
+  xlsFormEditor: 'XLSForm Editor',
   perMonth: ' / month',
   status: 'Status',
   today: 'Today',

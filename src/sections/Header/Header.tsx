@@ -1,8 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import {Box, Button, ButtonProps, IconButton, Menu, MenuItem} from '@mui/material'
-import {m} from '@/core/i18n'
+import {Badge, Box, Button, ButtonProps, Chip, IconButton, Menu, MenuItem} from '@mui/material'
+import {m, Message} from '@/core/i18n'
 import Link from 'next/link'
 import {BoxProps} from '@mui/material/Box'
 import {BtnSignUp} from '@/shared/BtnSignUp'
@@ -10,13 +10,14 @@ import {BtnExplore} from '@/shared/BtnExplore'
 import MenuIcon from '@mui/icons-material/Menu'
 import {sectionWidth} from '@/shared/Section'
 import {MouseEvent, useState} from 'react'
+import {appConf} from '@/core/conf'
 
 const headerLayout: BoxProps['sx'] = {
   top: 0,
   right: 0,
   left: 0,
-  py: {xs: 0.5, sm: 1},
-  px: {xs: 0.5, sm: 1},
+  py: {xs: 0.5, sm: .5, md: 1},
+  px: {xs: 0.5, sm: .5, md: 1},
   position: 'fixed',
   margin: 'auto',
   mt: 0.5,
@@ -58,6 +59,13 @@ export const headerGradiant = `
     rgba(2,12,27,0.5) 100%
   )
 `
+
+const headerLinks = [
+  {href: appConf.xlsFormEditorUrl, message: (m: Message) => m.xlsFormEditor, openInNew: true, isNew: true},
+  {href: '/blog', message: (m: Message) => m.blog},
+  {href: '/contact', message: (m: Message) => m.contact},
+  {href: '/pricing', message: (m: Message) => m.pricing},
+]
 
 export const Header = () => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
@@ -101,12 +109,15 @@ export const Header = () => {
       >
         <Link href="/" style={{display: 'inline-flex', alignItems: 'center'}}>
           <Image src="/app-logo.svg" alt={m.logoAlt} height={28} width={28} />
-          <Box sx={{ml: 0.5, fontSize: {xs: '1.2rem', sm: '1.3em'}}}> {m.title}</Box>
+          <Box sx={{
+            ml: 0.5,
+            fontSize: {xs: '1.2rem', sm: '1.3em'},
+          }}> {m.title}</Box>
         </Link>
         <Box
           component="nav"
           sx={{
-            gap: {xs: 0.5, sm: 1},
+            gap: 1,
             width: '100%',
             display: 'flex',
             alignItems: 'center',
@@ -114,15 +125,19 @@ export const Header = () => {
           }}
         >
           {/* Desktop Navigation */}
-          <Box sx={{display: {xs: 'none', sm: 'contents'}}}>
-            <HeadLink href="/blog">{m.blog}</HeadLink>
-            <HeadLink href="/contact">{m.contact}</HeadLink>
-            <HeadLink href="/pricing">{m.pricing}</HeadLink>
+          <Box sx={{display: {xs: 'none', sm: 'none', md: 'contents'}}}>
+            {headerLinks.map(link => (
+              <Badge key={link.href} badgeContent={link.isNew ? 'NEW!' : undefined} color="warning">
+                <HeadLink href={link.href} target={link.openInNew ? '_blank' : undefined}>
+                  {link.message(m)}
+                </HeadLink>
+              </Badge>
+            ))}
             <BtnSignUp size="small" sx={{color: 'white'}} />
           </Box>
 
           {/* Mobile Navigation */}
-          <Box sx={{display: {xs: 'contents', sm: 'none'}}}>
+          <Box sx={{display: {xs: 'contents', sm: 'contents', md: 'none'}}}>
             <IconButton
               sx={{mr: -1 / 4, color: 'inherit'}}
               onClick={handleMenuOpen}
@@ -150,21 +165,17 @@ export const Header = () => {
                 },
               }}
             >
-              <Link href="/blog" style={{textDecoration: 'none', color: 'inherit'}}>
-                <MenuItem onClick={handleMenuClose} sx={{fontWeight: 500}}>
-                  {m.blog}
-                </MenuItem>
-              </Link>
-              <Link href="/contact" style={{textDecoration: 'none', color: 'inherit'}}>
-                <MenuItem onClick={handleMenuClose} sx={{fontWeight: 500}}>
-                  {m.contact}
-                </MenuItem>
-              </Link>
-              <Link href="/pricing" style={{textDecoration: 'none', color: 'inherit'}}>
-                <MenuItem onClick={handleMenuClose} sx={{fontWeight: 500}}>
-                  {m.pricing}
-                </MenuItem>
-              </Link>
+              {headerLinks.map(link => (
+                <Link
+                  key={link.href} target={link.openInNew ? '_blank' : undefined}
+                  href={link.href}
+                  style={{textDecoration: 'none', color: 'inherit'}}
+                >
+                  <MenuItem onClick={handleMenuClose} sx={{fontWeight: 500}}>
+                    {link.message(m)} {link.isNew ? <Chip size="small" label="New!" color="warning" sx={{ml: .5}} /> : null}
+                  </MenuItem>
+                </Link>
+              ))}
               <Box sx={{px: 1, py: 0.5}}>
                 <BtnSignUp size="small" sx={{color: 'white', width: '100%'}} onClick={handleMenuClose} />
               </Box>
@@ -179,9 +190,9 @@ export const Header = () => {
   )
 }
 
-function HeadLink({sx, href, ...props}: ButtonProps & {href: string}) {
+function HeadLink({sx, href, target, ...props}: ButtonProps & {target?: '_blank', href: string}) {
   return (
-    <Link href={href}>
+    <Link href={href} target={target}>
       <Button
         variant="text"
         sx={{
