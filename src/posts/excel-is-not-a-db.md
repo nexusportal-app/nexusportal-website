@@ -1,9 +1,10 @@
 ---
 title: "When does Excel stop being enough?"
+description: "Excel is easy at first, until sources and volume grow. See on a small KoboToolbox extract where formulas break down and how a short script does the same job."
 date: "2026-03-01"
 coverPath: "/blog/excel-is-not-a-db/cover.jpg"
-tags: 
-  - Blog
+tags:
+  - Information management
 author: Alexandre Annic -- Software Engineer
 ---
 

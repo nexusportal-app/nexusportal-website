@@ -4,7 +4,7 @@ description: "Learn why meaningful XLSForm question and choice names matter for 
 date: "2026-11-11"  
 coverPath: "/blog/xls-form-question-name/cover.png"  
 tags:
-    - Blog
+  - XLSForm
 author: Alexandre Annic -- Software Engineer
 ---  
 

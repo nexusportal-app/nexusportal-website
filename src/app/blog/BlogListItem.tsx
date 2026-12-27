@@ -8,12 +8,10 @@ import {useMemo} from 'react'
 export const BlogListItem = ({
   post,
   onClick,
-  animate,
   titleComponent = 'h3',
   sx,
 }: {
   titleComponent?: 'h1' | 'h2' | 'h3'
-  animate?: boolean
   sx?: SxProps
   onClick?: (e: any) => void
   post: Post
@@ -27,15 +25,6 @@ export const BlogListItem = ({
         borderRadius: 1,
         listStyle: 'none',
         transition: t.transitions.create('all'),
-        ...(animate && {
-          p: 1,
-          ':hover .BlogListItem-img': {
-            boxShadow: 0,
-          },
-          ':hover': {
-            boxShadow: 3,
-          },
-        }),
         ...sx,
       }}
     >
@@ -85,7 +74,7 @@ export const BlogListItem = ({
   )
 }
 
-function Tag({sx, ...props}: BoxProps) {
+export function Tag({sx, ...props}: BoxProps) {
   return (
     <Box
       sx={{

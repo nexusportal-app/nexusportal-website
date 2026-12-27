@@ -37,6 +37,8 @@ export type Post = {
   contentHtml: string
 }
 
+export type PostSummary = Pick<Post, 'slug' | 'frontmatter'>
+
 export async function getPostBySlug(slug: string): Promise<Post> {
   const realSlug = slug.replace(/\.md$/, '')
   const fullPath = path.join(postsDirectory, `${realSlug}.md`)

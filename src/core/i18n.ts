@@ -39,6 +39,12 @@ export const m = {
   privacyPolicy: 'Privacy Policy',
   termOfService: 'Terms of Service',
   blog: 'Resources',
+  blog_: {
+    metaTitle: `Resources: guides on KoboToolbox, XLSForm and data management | ${appName}`,
+    description: 'Guides and articles on data collection and information management for humanitarian teams.',
+    filterByTopic: 'Filter by topic',
+    allTopics: 'All',
+  },
   xlsFormEditor: 'XLSForm Editor',
   perMonth: ' / month',
   status: 'Status',

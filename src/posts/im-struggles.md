@@ -1,9 +1,10 @@
 ---
 title: "Why is Information Management such a headache in the humanitarian sector?"
+description: "Kobo exports, Excel cleaning, Power BI dashboards: why this workflow is slow, fragile and hard to audit, and how a centralized system fixes it."
 date: "2026-02-25"
 coverPath: "/blog/im-struggles/cover.jpg"
-tags: 
-   - Blog
+tags:
+  - Information management
 author: Alexandre Annic -- Software Engineer
 ---
 

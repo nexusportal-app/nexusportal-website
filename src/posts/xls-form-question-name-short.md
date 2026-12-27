@@ -2,7 +2,8 @@
 title: "XLSForm question's name matter"
 date: "2026-09-30"
 coverPath: "/blog/xls-form-question-name/cover.png"
-tags: Blog
+tags:
+  - XLSForm
 hidden: true
 author: Alexandre Annic -- Software Engineer
 ---

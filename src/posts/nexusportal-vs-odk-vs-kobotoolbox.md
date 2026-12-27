@@ -4,7 +4,7 @@ description: "Looking for a KoboToolbox alternative? Compare KoboToolbox, ODK an
 date: "2026-12-26"
 coverPath: "/blog/nexusportal-vs-odk-vs-kobotoolbox/cover.jpg"
 tags:
-  - Blog
+  - KoboToolbox
 author: Alexandre Annic -- Software Engineer
 hidden: false
 ---
