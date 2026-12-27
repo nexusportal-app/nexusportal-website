@@ -59,3 +59,5 @@ By connecting KoboToolbox to NexusPortal, you can immediately leverage your exis
 You benefit from **data validation**, a **simplified and safer way to update data**, and **full history tracking** of all changes.
 
 On top of that, NexusPortal provides **flexible permission management**, allowing you to control precisely who can view or edit data. This makes collaboration more secure, structured, and scalable across teams.
+
+Not sure which tool fits your needs? See our [comparison of KoboToolbox, ODK and NexusPortal](/blog/nexusportal-vs-odk-vs-kobotoolbox).

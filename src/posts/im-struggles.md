@@ -132,3 +132,5 @@ This is the philosophy behind **NexusPortal**. It allows us to:
 
 When surveys become complex, manual tools break down.  
 A centralized system with deterministic transformation rules is the only way to scale reliably.
+
+To see how the tools differ, read our [comparison of KoboToolbox, ODK and NexusPortal](/blog/nexusportal-vs-odk-vs-kobotoolbox).

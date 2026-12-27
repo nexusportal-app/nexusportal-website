@@ -1,4 +1,5 @@
 export const appConf = {
+  websiteUrl: 'https://www.nexusportal.app',
   repoUrl: 'https://github.com/nexusportal-app',
   xlsFormEditorUrl: `https://xlsform.nexusportal.app`,
   contactEmail: 'contact@nexusportal.app',

@@ -1,15 +1,15 @@
 ---
-title: "NexusPortal vs ODK vs KoboToolbox: which one do you need?"
-description: "An honest comparison of NexusPortal, ODK and KoboToolbox for humanitarian teams: data collection, permissions, dashboards, hosting and pricing."
+title: "KoboToolbox vs ODK vs NexusPortal: 2026 comparison"
+description: "Looking for a KoboToolbox alternative? Compare KoboToolbox, ODK and NexusPortal on data collection, permissions, dashboards and pricing."
 date: "2026-12-26"
-coverPath: "/ss3/ss-db.png"
+coverPath: "/blog/nexusportal-vs-odk-vs-kobotoolbox/cover.jpg"
 tags:
   - Blog
 author: Alexandre Annic -- Software Engineer
 hidden: false
 ---
 
-ODK, KoboToolbox and NexusPortal all work with forms and submissions, so they often end up in the same shortlist. But they don't put their effort in the same place:
+If you are looking for a KoboToolbox alternative, or hesitating between KoboToolbox and ODK, this comparison is for you. ODK, KoboToolbox and NexusPortal all work with forms and submissions, so they often end up in the same shortlist. But they don't put their effort in the same place:
 
 - **ODK** is strongest at collecting data in the field, including long-term follow-up of the same people or places.
 - **KoboToolbox** makes collection easy to start, and is free for nonprofits up to 5,000 submissions per month.
@@ -28,7 +28,7 @@ ODK, KoboToolbox and NexusPortal all work with forms and submissions, so they of
 | **Follow-up across forms** | Combine and transform data from several forms | Entities: shared records that forms can create and update, even offline | Dynamic data attachments: one form reads data from another |
 | **Dashboards** | Built-in drag-and-drop builder: real time, responsive, customizable | No | No |
 | **Repeat groups (`begin_repeat`)** | Own table, or shown in the main table as rows, columns or a single cell | Separate linked tables, in the export or data feed | Comma-separated in the main table, separate sheets in the Excel export |
-| **Automatic emails** | Built in, with conditions and answers in the message | Through Zapier or a script | Through an outside service such as Power Automate |
+| **Automatic emails** | Built in, with conditions and answers in the message | No | No |
 | **Who you give access to** | A person, a job title, an office or a group | A person, with a role in each project | A person, project by project |
 | **What they can do** | Read, write or admin, per form | Manager, viewer or data collector, per project | 8 permissions per project, such as view, edit, validate or delete |
 | **Access to part of a form's data** | By the answers to a question, for a person, job, office or group | Not for submissions | Per person, by submitter or by one answer |
@@ -64,7 +64,7 @@ A household survey often uses `begin_repeat` to record each member of the househ
 - **KoboToolbox** shows repeat answers in its data table, [separated by commas in one cell per question](https://support.kobotoolbox.org/managing_repeat_groups.html). You can open a submission to see and edit each person. Bulk editing and reports don't work on repeat groups, and only the Excel export includes them, on separate sheets.
 - **NexusPortal** gives each repeat group its own table. In the main table, you can also choose how to show it: one row per person, extra columns, or everything in one cell. You can then filter on a person's age or disability without exporting anything.
 
-![Choosing how to show household members in NexusPortal](/ss3/ss-repeat.png)
+![Choosing how to show household members in NexusPortal](/blog/nexusportal-vs-odk-vs-kobotoolbox/repeat.webp)
 
 ## Automatic emails
 
@@ -74,7 +74,7 @@ Typical examples are confirming a registration, or alerting a protection officer
 - **KoboToolbox** can [send each new submission to another service](https://support.kobotoolbox.org/rest_services.html), such as Power Automate, which then sends the email. Edits to existing submissions don't trigger it.
 - **NexusPortal** has emails built in. For each form, you write the message, insert answers from the submission, and choose when it is sent, for example on a new submission or an update. You can add conditions, and send it to a fixed address or to one given in the form.
 
-![Setting up an automatic email in NexusPortal](/ss3/ss-email.png)
+![Setting up an automatic email in NexusPortal](/blog/nexusportal-vs-odk-vs-kobotoolbox/email.webp)
 
 ## Dashboards and reports
 
@@ -92,7 +92,7 @@ With both, a full dashboard usually means a second tool, with its own connection
 - **Customizable.** Combine key figures, line charts, breakdowns, tables and maps. Set the titles, colours and filters of each chart, and organise a dashboard into several pages.
 - **Made for sharing.** Readers can change the period and the language themselves, so you don't need one copy per month or per language. Each chart can be shown full screen or downloaded.
 
-![Building a dashboard in NexusPortal](/ss3/ss-dashboard.png)
+![Building a dashboard in NexusPortal](/blog/nexusportal-vs-odk-vs-kobotoolbox/dashboard.webp)
 
 Power BI still goes further for advanced data modelling. But for following activities, targets and donor indicators, many teams won't need a separate tool.
 
@@ -116,7 +116,7 @@ This matters most for protection and case management, where team A must not see 
 
 For example: "Protection managers can read this form, but only cash (`mpca`) and relief item (`nfi`) submissions."
 
-![Creating an access rule in NexusPortal](/ss3/ss-access.png)
+![Creating an access rule in NexusPortal](/blog/nexusportal-vs-odk-vs-kobotoolbox/access.webp)
 
 The difference shows when people move. Jobs and offices come from your organisation's accounts, such as Microsoft 365. When someone joins, changes role or leaves, their access follows, and nobody has to go through every form to update it.
 

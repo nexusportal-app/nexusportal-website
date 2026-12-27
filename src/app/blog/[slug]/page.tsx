@@ -5,6 +5,7 @@ import {Page} from '@/shared/Page'
 import 'github-markdown-css/github-markdown-light.css'
 import 'highlight.js/styles/github.css'
 import type {Metadata} from 'next'
+import {appConf} from '@/core/conf'
 
 export async function generateMetadata({params}: {params: Post}): Promise<Metadata> {
   const {slug} = await params
@@ -29,6 +30,19 @@ export async function generateMetadata({params}: {params: Post}): Promise<Metada
 export default async function PostPagePage({params}: {params: Post}) {
   const {slug} = await params
   const post = await getPostBySlug(slug)
+  const [authorName, authorJobTitle] = post.frontmatter.author.split('--').map(_ => _.trim())
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.frontmatter.title,
+    description: post.frontmatter.description,
+    image: `${appConf.websiteUrl}${post.frontmatter.coverPath}`,
+    datePublished: post.frontmatter.date,
+    author: {'@type': 'Person', name: authorName, jobTitle: authorJobTitle},
+    publisher: {'@type': 'Organization', name: 'NexusPortal', url: appConf.websiteUrl},
+    mainEntityOfPage: `${appConf.websiteUrl}/blog/${post.slug}`,
+  }
 
   return (
     <Page
@@ -49,7 +63,11 @@ export default async function PostPagePage({params}: {params: Post}) {
         },
       }}
     >
-      <BlogListItem post={post} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd).replace(/</g, '\\u003c')}}
+      />
+      <BlogListItem post={post} titleComponent="h1" />
       <br />
       <PostPage contentHtml={post.contentHtml} />
     </Page>

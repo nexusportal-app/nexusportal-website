@@ -8,6 +8,15 @@ import rehypeHighlight from 'rehype-highlight'
 import rehypeStringify from 'rehype-stringify'
 import remarkGithubAlerts from 'remark-github-blockquote-alert'
 
+// Load images only when the reader scrolls to them
+const rehypeLazyImages = () => (tree: any) => {
+  const visit = (node: any) => {
+    if (node.tagName === 'img') node.properties = {...node.properties, loading: 'lazy', decoding: 'async'}
+    node.children?.forEach(visit)
+  }
+  visit(tree)
+}
+
 const postsDirectory = path.join(process.cwd(), 'src/posts')
 
 export function getPostSlugs() {
@@ -46,6 +55,7 @@ export async function getPostBySlug(slug: string): Promise<Post> {
     .use(remarkGithubAlerts)
     .use(remarkRehype)
     .use(rehypeHighlight)
+    .use(rehypeLazyImages)
     .use(rehypeStringify)
     .process(content)
 

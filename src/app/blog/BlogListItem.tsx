@@ -9,8 +9,10 @@ export const BlogListItem = ({
   post,
   onClick,
   animate,
+  titleComponent = 'h3',
   sx,
 }: {
+  titleComponent?: 'h1' | 'h2' | 'h3'
   animate?: boolean
   sx?: SxProps
   onClick?: (e: any) => void
@@ -62,7 +64,7 @@ export const BlogListItem = ({
             }}
           >
             <Box sx={{flex: 1}}>
-              <Typography component="h3" fontSize="1.4em" fontWeight="700">
+              <Typography component={titleComponent} fontSize="1.4em" fontWeight="700">
                 {post.frontmatter.title}
               </Typography>
               <Typography color="textSecondary" sx={{display: 'flex', gap: .5}}>
