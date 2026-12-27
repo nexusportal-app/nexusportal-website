@@ -3,7 +3,7 @@ title: Connect KoboToolbox forms to NexusPortal
 menuTitle: Connect your Kobo forms
 description: Connect your KoboToolbox forms to NexusPortal without any migration and keep submissions in sync both ways. A step-by-step guide.
 toConfirm:
-  - The permission your Kobo account needs on the form (view, or edit to send changes back).
+  - The permission your Kobo account needs on the form. The code creates a webhook in the Kobo form and edits submissions, which suggests Manage project, but this has to be tested.
 ---
 
 If your data is in KoboToolbox, you can use it in NexusPortal without moving it. Your team keeps collecting as before, and changes go both ways: an update made in one tool is copied to the other.
@@ -34,11 +34,11 @@ Choose **Kobo Form**, then **Add new Kobo account**. If you have already added a
 
 ## 3. Choose your forms
 
-Select the forms you want to connect. Each one appears in the library with a cloud icon.
+Select the forms you want to connect. Only forms deployed in KoboToolbox can be added. Each one appears in the library with a cloud icon.
 
 ## 4. Import the submissions
 
-Open the form and click **Sync** in the **Data** tab. The first time, this imports all the existing submissions.
+Open the form and click **Sync** in the **Data** tab. The first time, this imports all the existing submissions. After that, new ones [arrive by themselves](/docs/kobotoolbox-sync).
 
 ![The Sync button of a form connected to KoboToolbox](/docs/kobo-4.webp)
 

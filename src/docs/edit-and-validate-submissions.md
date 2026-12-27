@@ -2,11 +2,9 @@
 title: Edit and validate submissions
 menuTitle: Edit and validate
 description: Correct answers one by one or several at once, and give each submission a validation status. A simple review workflow in NexusPortal.
-toConfirm:
-  - Whether every type of question can be edited from the table, or only from the submission.
-  - Whether Write access is enough to change the validation status.
-  - Whether a submission can be deleted, and by whom.
 ---
+
+To correct data, you need **Write** access to the form. See [Access rules](/docs/access-rules).
 
 ## Correct one submission
 
@@ -21,6 +19,8 @@ Click the pencil at the start of the row to open the submission, change the answ
 ![Setting the same validation status for eight submissions](/docs/validation.webp)
 
 The new value replaces the previous one in all the selected rows. Check the counter at the top right before you confirm: it shows how many cells will change.
+
+Some answers can't be changed this way, such as photos, locations and [repeat groups](/docs/repeat-groups). Open the submission with the pencil instead.
 
 To be sure you change the right rows, [filter the table](/docs/data-table#filter-and-sort) first.
 
@@ -37,6 +37,13 @@ The **Validation** column says whether a submission has been checked. The status
 | **UnderReview** | Someone is checking it |
 
 These meanings are a suggestion. NexusPortal doesn't impose them, so agree on yours with your team. **Blank** removes the status.
+
+## Delete submissions
+
+Only people with **Admin** access can delete. Click the row numbers, on the left, to select the submissions, then use the delete button above the table.
+
+> [!WARNING]
+> You can't undo a deletion yourself. For a form connected to KoboToolbox, the submissions are also deleted in KoboToolbox. If you have a doubt, use the **Rejected** status instead.
 
 ## A simple review routine
 

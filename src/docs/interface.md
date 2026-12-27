@@ -2,8 +2,6 @@
 title: Tour of the NexusPortal interface
 menuTitle: Tour of the interface
 description: Find your way in NexusPortal. The overview, the library and the tabs of a form, explained in one page.
-toConfirm:
-  - What the picture at the top right opens (profile, sign out), and what the workspace settings contain.
 ---
 
 ![The overview of a workspace, with the library on the left](/docs/kobo-1.webp)
@@ -13,11 +11,12 @@ toConfirm:
 - The **menu** button, on the left, shows or hides the left menu.
 - The **workspace** selector, on the right, switches to another workspace.
 - The **sun** button changes the theme.
+- Your **picture** shows your name, job, office and level of access. **Logout** is there too.
 
 ## The left menu
 
 - **Overview** summarizes the workspace.
-- **Settings** contains the settings of the workspace.
+- **Settings** contains the [users and the groups](/docs/users-and-groups) of the workspace.
 - **Library** lists your forms, databases and dashboards. Search by name in the field below it, and click **+** to add an item.
 - **Pin**, at the bottom, keeps the menu open.
 

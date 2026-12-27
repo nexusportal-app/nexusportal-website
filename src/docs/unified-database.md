@@ -2,10 +2,6 @@
 title: Combine several forms in a unified database
 menuTitle: Unified database
 description: Bring submissions from several forms into one standard table that stays up to date, even when the forms use different names and choices.
-toConfirm:
-  - The exact steps to create a unified database, and whether its columns are defined in the Form tab.
-  - Whether deleting or editing a source submission updates its row in the database.
-  - Whether rows can be edited in the database itself.
 ---
 
 Activities are often spread over several forms. Each one asks for the region, the donor or the household members in its own way, so a simple total means exporting and rebuilding the same file every month.
@@ -16,7 +12,9 @@ A **unified database** solves this. It is one table with one set of columns, fil
 
 1. You define the columns you want: region, donor, sector, number of people, and so on.
 2. For each source form, an [action](/docs/actions) says how to turn a submission into a row of that table.
-3. When a submission arrives in a source form, its row is added to the database.
+3. When a new submission arrives in a source form, its row is added to the database.
+
+Corrections made later in a source form are applied when you click **Re-build**. See [When an action runs](/docs/actions#when-an-action-runs).
 
 For example, in the demo workspace, three forms feed the same database.
 
@@ -37,7 +35,10 @@ In the left menu, click **+** next to **Library**, then choose **Unified databas
 
 ![The types of items you can add to the library](/docs/new-item.webp)
 
-Then open its **Action** tab to [write an action](/docs/actions) for each source form.
+1. Give the database a name and click **Create**.
+2. In its **Form** tab, add one row per column of your table, as you would [for a form](/docs/form-editor). Save, then deploy the version.
+3. In its **Action** tab, [write an action](/docs/actions) for each source form.
+4. Click **Re-build** to bring in the submissions you already have.
 
 ## Use it
 
@@ -46,6 +47,8 @@ A unified database has the same tabs as a form. You can:
 - filter it in the [data table](/docs/data-table), with one tab per repeat group,
 - build a [dashboard](/docs/create-a-dashboard) from it,
 - control who sees it with [access rules](/docs/access-rules).
+
+Correct mistakes in the source form, not in the database. A correction made in the database disappears at the next **Re-build**.
 
 ## Check your first results
 

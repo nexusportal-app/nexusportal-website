@@ -2,9 +2,6 @@
 title: Create a form in NexusPortal
 menuTitle: Create a form
 description: Create a new XLSForm in NexusPortal, add questions and choices, check it in the preview and save it. A step-by-step guide.
-toConfirm:
-  - The fields asked when creating a form (name, category) and whether an existing .xlsx can be uploaded at this step.
-  - Whether a form saved in the editor also starts as a draft to deploy, as it does after an upload.
 ---
 
 A form is a table of questions. NexusPortal uses the [XLSForm](https://xlsform.org) standard, so a form made for KoboToolbox or ODK follows the same structure, and what you learn here also applies there.
@@ -17,7 +14,7 @@ In the left menu, click **+** next to **Library**, then choose **Form**.
 
 ![The types of items you can add to the library](/docs/new-item.webp)
 
-Give it a name your colleagues will recognize in a long list, such as "Household survey 2026" rather than "Survey v2".
+Give it a name, and a category if you want to sort your library. Choose a name your colleagues will recognize in a long list, such as "Household survey 2026" rather than "Survey v2". Then click **Create**: the form opens on its **Form** tab.
 
 ## 2. Add your questions
 
@@ -53,11 +50,11 @@ If something is wrong, the editor tells you what. See [Fix an error](/docs/form-
 
 ## 5. Save and deploy
 
-Click **Save**. Then open the versions, with the first button of the bar in the **Form** tab. If your last version is marked **Draft**, click **Deploy last version** to put it into use.
+Click **Save**. Your changes are kept as a draft, which nobody can fill in yet. To put it into use, open the versions, with the first button of the bar in the **Form** tab, and click **Deploy last version**.
 
 ![A draft version, ready to deploy](/docs/versions.webp)
 
-The submissions will appear in the **Data** tab.
+You can now [share the form and collect data](/docs/collect-data). The submissions will appear in the **Data** tab.
 
 ## Next steps
 

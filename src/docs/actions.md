@@ -2,11 +2,6 @@
 title: Write an action to transform submissions
 menuTitle: Write an action
 description: Write a short TypeScript action that maps the submissions of a form to a unified database, with autocompletion, checks and logs.
-toConfirm:
-  - Whether the libraries and network calls are limited in an action, and the maximum duration.
-  - What "Re-run all actions" does to existing rows (replace or add).
-  - What an author must do when a source form changes.
-  - Whether non-technical users have another way than code.
 ---
 
 An action turns the submissions of one form into rows of a [unified database](/docs/unified-database). It is a short script in TypeScript. If nobody in your team writes code, [contact us](/contact) and we will help you.
@@ -17,15 +12,17 @@ An action turns the submissions of one form into rows of a [unified database](/d
 
 1. Open your unified database and go to the **Action** tab.
 2. Click **Create an action**, give it a name and choose the source form. Create one action per form.
-3. Write the `transform` function in `action.ts`.
+3. Write the `formula` function in `action.ts`.
 4. Click **Save**, then turn the action on with its switch.
 
-## The transform function
+An action that contains an error doesn't run. Correct what the editor underlines first.
+
+## The formula function
 
 It receives one submission and returns the matching row:
 
 ```ts
-export async function transform(submission: Submission<Input.Type>): Promise<Output.Type | Output.Type[]> {
+export const formula: Formula = async (submission): Promise<Out.Type | Out.Type[]> => {
   return {
     survey: 'Rapid Response',
     oblast: submission.answers.oblast,
@@ -37,6 +34,7 @@ export async function transform(submission: Submission<Input.Type>): Promise<Out
 - `submission.answers` contains the answers, by question name.
 - The object you return contains the columns of the database.
 - To create several rows from one submission, return a list.
+- To leave a submission out of the database, return nothing.
 
 In this example, the form uses `bhab` for a donor that the database calls `bha`, so the action replaces it.
 
@@ -54,7 +52,7 @@ Thanks to them, the editor suggests the names as you type and underlines mistake
 When two forms use different choices for the same thing, write a small function:
 
 ```ts
-function getSector(program: Input.Choice<'program'>): Output.Choice<'sector'> {
+function getSector(program: In.Choice<'program'>): Out.Choice<'sector'> {
   switch (program) {
     case 'mpca':
       return 'cash'
@@ -68,9 +66,25 @@ function getSector(program: Input.Choice<'program'>): Output.Choice<'sector'> {
 
 If someone adds a program to the form later, the editor shows that this case is missing.
 
-## Run it and check it
+## When an action runs
 
-- **Re-run all actions** processes the submissions again, for example after you corrected an action.
+An action runs by itself on each **new** submission of its source form. It doesn't run again when a submission is corrected or deleted afterwards.
+
+To apply these changes, or after you corrected an action, click **Re-build**. It deletes the rows of the database, then runs every action again on all the submissions. You need Admin access.
+
+> [!WARNING]
+> **Re-build** replaces everything. If you corrected rows in the database itself, those corrections are lost. Correct the source form instead.
+
+## Limits
+
+An action only works with the submission it receives. It can't call another website or load an external library, and it must finish within a few seconds.
+
+## When the source form changes
+
+Open the action after each new version of the source form. `input.ts` follows the form, so the editor underlines a question that was renamed or a new choice that isn't handled. Correct it, save, then click **Re-build**.
+
+## Check the result
+
 - **Executions** lists the runs.
 - **Logs** shows the errors, with the submission that caused each one.
 

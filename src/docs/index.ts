@@ -11,7 +11,7 @@ export const docsSections: {title: string; description: string; pages: string[]}
   {
     title: 'Forms',
     description: 'Build forms, translate them and collect data.',
-    pages: ['create-a-form', 'form-editor', 'translate-a-form', 'form-versions', 'collect-data'],
+    pages: ['create-a-form', 'form-editor', 'translate-a-form', 'form-versions', 'collect-data', 'offline-collection'],
   },
   {
     title: 'KoboToolbox',
@@ -21,7 +21,14 @@ export const docsSections: {title: string; description: string; pages: string[]}
   {
     title: 'Data',
     description: 'Filter, check, correct and trace submissions.',
-    pages: ['data-table', 'edit-and-validate-submissions', 'repeat-groups', 'import-and-export', 'change-history'],
+    pages: [
+      'data-table',
+      'edit-and-validate-submissions',
+      'repeat-groups',
+      'export-data',
+      'import-data',
+      'change-history',
+    ],
   },
   {
     title: 'Combine data',

@@ -19,9 +19,10 @@ Write down the three or four questions the dashboard must answer, such as "how m
 In the left menu, click **+** next to **Library**, then choose **Dashboard**. In the window that opens:
 
 1. Enter a name, such as "Household survey".
-2. Choose [who can see it](/docs/publish-a-dashboard#who-can-see-it).
-3. Select the form that provides the data.
-4. Click **Create**.
+2. Select the form that provides the data.
+3. Click **Create**.
+
+Before you publish, read [who can see it](/docs/publish-a-dashboard#who-can-see-it).
 
 ## 2. Add a section
 

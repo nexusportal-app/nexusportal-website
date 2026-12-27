@@ -2,12 +2,9 @@
 title: Follow the change history of a form
 menuTitle: Change history
 description: See who changed which answer, when, and what the previous value was. Filter the history of a form by person, question or date.
-toConfirm:
-  - Whether changes made in KoboToolbox appear in the history.
-  - Who can see the History tab (any access level, or admin only).
 ---
 
-The **History** tab of a form lists the changes made to its submissions.
+The **History** tab of a form lists the changes made to its submissions in NexusPortal: answers, validation statuses and deletions. Everyone who has access to the form can read it.
 
 ![The change history of a form, with old and new values](/docs/history.webp)
 
@@ -19,6 +16,9 @@ Each row shows:
 - **who** made the change,
 - the **column** that was changed,
 - the **old value** and the **new value**.
+
+> [!NOTE]
+> For a form connected to KoboToolbox, changes made in KoboToolbox don't appear here. Only the ones made in NexusPortal do.
 
 ## Find a change
 

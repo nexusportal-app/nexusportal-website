@@ -2,8 +2,6 @@
 title: Edit an XLSForm in the form editor
 menuTitle: Form editor
 description: Use the NexusPortal XLSForm editor. Question types, skip logic, validation, repeat groups, live preview and error messages, with examples.
-toConfirm:
-  - The screenshots come from the free editor (xlsform.nexusportal.app). Check that the buttons are the same in the console, especially "Add before" and "Add after".
 ---
 
 The form editor looks like a spreadsheet, but it knows the XLSForm standard. It suggests the types and the lists, shows the form next to the table, and checks it while you work.
@@ -18,7 +16,7 @@ Open it from the **Form** tab of your form. The same editor is also free to use 
 - To edit a cell, select it and type, or use the bar above the table for long texts.
 - To undo or redo, use the arrows at the top.
 
-Click **Save** when you are done. Until then, the changes are not saved.
+Click **Save** when you are done. Until then, the changes are not saved. Saving creates a draft: people keep filling in the current version until you [deploy the new one](/docs/form-versions#deploy-the-new-version).
 
 If you prefer to work in Excel, you can [upload an XLSForm file](/docs/form-versions#upload-a-file) instead.
 

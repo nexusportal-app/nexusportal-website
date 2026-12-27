@@ -10,7 +10,7 @@ description: Short definitions of the words used in NexusPortal and XLSForm, fro
 
 **Action.** A short script that turns the submissions of one form into rows of a unified database. [Read more](/docs/actions).
 
-**Aggregated database.** An item of the library that groups data and calculates summaries for reporting.
+**Aggregated database.** An item of the library that groups data and calculates summaries for reporting. [Read more](/docs/aggregated-database).
 
 **Dashboard.** A page of charts, maps and key figures that reads live data. [Read more](/docs/create-a-dashboard).
 

@@ -3,27 +3,37 @@ title: Publish and share a dashboard
 menuTitle: Publish and share
 description: Publish a NexusPortal dashboard, open the version your readers see, and check it before you share it widely.
 toConfirm:
-  - The meaning of Public. Can anyone with the link see it without an account?
-  - Who can see a dashboard that is not public, and whether the access rules of the form apply to its figures.
-  - What the share button offers (link, embed code, invitation).
-  - Whether a published dashboard can be taken offline.
+  - The Public switch. In the app it says that it makes the dashboard accessible outside of the organization, but the server never checks it. A published dashboard opens with its link either way. The text below describes what happens today.
 ---
 
 ## Publish
 
 Click **Publish** at the top right. When the message **Successfully published!** appears, click **Open** to see the dashboard as your readers will.
 
-The figures of a published dashboard stay up to date by themselves. Publish again when you change the dashboard itself, such as a title or a new widget.
+The figures of a published dashboard stay up to date by themselves. Publish again when you change the dashboard itself, such as a title or a new widget. Until you do, your readers see the previous version.
+
+If your changes don't work out, **Restore published version**, in the settings, brings back the last version you published.
 
 ## Who can see it
 
-You choose this when you create the dashboard. Select **Public** only if the figures can be seen outside your team.
+> [!WARNING]
+> Once a dashboard is published, anyone who has its link can open it, without an account. Publish only figures that can be seen outside your team.
+
+The [access rules](/docs/access-rules) of the form don't apply to a published dashboard. Every reader sees the same figures, including from submissions they couldn't open in the form.
+
+Before you publish, only the members of your workspace can see the dashboard.
+
+## Share the link
+
+Click the share button, next to **Publish**, and copy the link. The button is available once the dashboard is published.
+
+A dashboard can't be unpublished. To take it offline, delete it in its settings.
 
 ## What your readers can do
 
 - Change the period and the language.
 - Click a region or a bar to filter the page.
-- Show a widget full screen, or download it.
+- Show a widget full screen, or download it as an image, if you turned on **Full screen chart** and **Download chart** in the settings.
 
 The page adapts to computers, tablets and phones, so you don't need a separate mobile version.
 
