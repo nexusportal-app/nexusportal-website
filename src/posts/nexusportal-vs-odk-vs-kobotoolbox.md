@@ -86,7 +86,7 @@ With both, a full dashboard usually means a second tool, with its own connection
 
 **NexusPortal** has a dashboard builder in the same place as the data:
 
-- **Easy to build.** Add a chart, pick a question, then drag and resize it on the page. There is no formula to write and no export to prepare, so a first dashboard takes minutes. See [how to create a dashboard](/blog/create-survey-dashboard).
+- **Easy to build.** Add a chart, pick a question, then drag and resize it on the page. There is no formula to write and no export to prepare, so a first dashboard takes minutes. See [how to create a dashboard](/docs/create-a-dashboard).
 - **Always up to date.** Charts read the live data, so new submissions and corrections show up without a refresh to schedule.
 - **Responsive.** The layout adapts to computers, tablets and phones, so a field coordinator can check the figures on the move. You don't build a separate mobile version.
 - **Customizable.** Combine key figures, line charts, breakdowns, tables and maps. Set the titles, colours and filters of each chart, and organise a dashboard into several pages.
@@ -152,6 +152,6 @@ Some details behind the numbers:
 
 **Choose NexusPortal if** collection already works, but your team loses days on Excel files, mismatched figures, dashboards to rebuild and access requests, or needs strict rules on who sees which data.
 
-You may not have to choose. If you already use KoboToolbox, you can keep collecting with it and [connect your forms to NexusPortal](/blog/connect-kobo) to manage, share and report on the data, without a migration.
+You may not have to choose. If you already use KoboToolbox, you can keep collecting with it and [connect your forms to NexusPortal](/docs/connect-kobotoolbox) to manage, share and report on the data, without a migration.
 
 You can [try NexusPortal for free](https://console.nexusportal.app) or [book a demo](https://www.nexusportal.app/contact).

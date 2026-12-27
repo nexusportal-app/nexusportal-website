@@ -5,6 +5,7 @@ import {Page} from '@/shared/Page'
 import 'github-markdown-css/github-markdown-light.css'
 import 'highlight.js/styles/github.css'
 import type {Metadata} from 'next'
+import {permanentRedirect} from 'next/navigation'
 import {appConf} from '@/core/conf'
 
 export async function generateMetadata({params}: {params: Post}): Promise<Metadata> {
@@ -30,6 +31,7 @@ export async function generateMetadata({params}: {params: Post}): Promise<Metada
 export default async function PostPagePage({params}: {params: Post}) {
   const {slug} = await params
   const post = await getPostBySlug(slug)
+  if (post.frontmatter.movedTo) permanentRedirect(post.frontmatter.movedTo)
   const [authorName, authorJobTitle] = post.frontmatter.author.split('--').map(_ => _.trim())
 
   const jsonLd = {

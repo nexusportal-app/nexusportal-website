@@ -62,6 +62,7 @@ export const headerGradiant = `
 
 const headerLinks = [
   {href: appConf.xlsFormEditorUrl, message: (m: Message) => m.xlsFormEditor, openInNew: true, isNew: true},
+  {href: '/docs', message: (m: Message) => m.docs},
   {href: '/blog', message: (m: Message) => m.blog},
   {href: '/contact', message: (m: Message) => m.contact},
   {href: '/pricing', message: (m: Message) => m.pricing},
@@ -117,7 +118,7 @@ export const Header = () => {
         <Box
           component="nav"
           sx={{
-            gap: 1,
+            gap: {xs: 1, md: 0.25, lg: 1},
             width: '100%',
             display: 'flex',
             alignItems: 'center',

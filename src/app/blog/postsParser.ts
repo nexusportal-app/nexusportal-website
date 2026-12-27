@@ -1,21 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
-import {remark} from 'remark'
-import remarkGfm from 'remark-gfm'
-import remarkRehype from 'remark-rehype'
-import rehypeHighlight from 'rehype-highlight'
-import rehypeStringify from 'rehype-stringify'
-import remarkGithubAlerts from 'remark-github-blockquote-alert'
-
-// Load images only when the reader scrolls to them
-const rehypeLazyImages = () => (tree: any) => {
-  const visit = (node: any) => {
-    if (node.tagName === 'img') node.properties = {...node.properties, loading: 'lazy', decoding: 'async'}
-    node.children?.forEach(visit)
-  }
-  visit(tree)
-}
+import {markdownToHtml} from '@/core/markdown'
 
 const postsDirectory = path.join(process.cwd(), 'src/posts')
 
@@ -33,6 +19,8 @@ export type Post = {
     tags: string[]
     author: string
     hidden?: boolean
+    /** Address that replaces this article, for example a documentation page. The article then redirects to it. */
+    movedTo?: string
   }
   contentHtml: string
 }
@@ -52,16 +40,7 @@ export async function getPostBySlug(slug: string): Promise<Post> {
       ? data.tags.split(',')
       : []
 
-  const processedContent = await remark()
-    .use(remarkGfm)
-    .use(remarkGithubAlerts)
-    .use(remarkRehype)
-    .use(rehypeHighlight)
-    .use(rehypeLazyImages)
-    .use(rehypeStringify)
-    .process(content)
-
-  const contentHtml = processedContent.toString()
+  const contentHtml = await markdownToHtml(content)
 
   return {
     slug: realSlug,
