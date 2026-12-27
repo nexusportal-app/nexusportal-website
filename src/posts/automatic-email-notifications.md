@@ -23,7 +23,7 @@ Each of these is a separate notification, and one form can have several.
 
 ## 1. Open the notifications of your form
 
-Open your form and go to **Automatic notifications**. The page lists the emails already set up, with their recipient, their subject and the start of the message.
+Open your form's settings and scroll to **Automatic notifications**. This section lists the emails already set up, with their recipient, their subject and the start of the message.
 
 ![The automatic notifications of a form in NexusPortal](/blog/automatic-email-notifications/list.webp)
 
@@ -39,18 +39,22 @@ If the message is different for a new submission and for an update, create two n
 
 ## 3. Add a condition
 
-By default, the email is sent for every submission. The filter field, next to the event, limits it to the submissions that match a condition.
+By default, the email is sent for every submission. To limit it, click the filter field next to the event, then choose a question and the answers that should send the email.
 
-For example, a protection team may only want an email when a case is marked as urgent. The fewer unnecessary emails people get, the more likely they are to read the important ones.
+![Sending an email only when the displacement status is IDP](/blog/automatic-email-notifications/condition.webp)
+
+Here, the email is only sent when the person answers that they are internally displaced. In the same way, a protection team could be told only about urgent cases. The fewer unnecessary emails people get, the more likely they are to read the important ones.
 
 ## 4. Choose who receives it
 
-In the **To** field, you can use:
+Click **+** in the **To** field. There are two options:
 
-- **A fixed address**, such as `notifications@my.ngo`, to tell a team.
-- **An answer from the form**, such as `@@person`, to write to the address given in the submission.
+- **Enter email manually** always sends to the same address, such as `notifications@my.ngo`. Use it to tell a team.
+- **Use email from submission** sends to the address given in the form. Choose the question that asks for it.
 
-You can also add people in **Cc** and **Bcc**.
+![Choosing between a fixed address and an address from the submission](/blog/automatic-email-notifications/recipient.webp)
+
+If the answer is not a valid email address, it is ignored. You can also add people in **Cc** and **Bcc**.
 
 ## 5. Write the message
 
@@ -59,6 +63,10 @@ Write the subject and the message as in any email, with bold, italics, lists and
 ![Writing an automatic email with answers from the submission in NexusPortal](/blog/automatic-email-notifications/message.webp)
 
 In this example, `@@firstname` makes the email personal, and `@@uuid` gives the person a reference to quote if they contact you.
+
+It also works in the subject. Type `@@` and pick from the list, which includes details about the submission, such as its ID, its validation status or who submitted it.
+
+![Inserting an answer in the subject of an email](/blog/automatic-email-notifications/answers.webp)
 
 ## 6. Turn it on
 
@@ -72,7 +80,7 @@ An email can be forwarded, and it stays in the inbox after access to the form ha
 
 - Send the reference of the submission, not the details of the case. The recipient can then open it in NexusPortal, where access rules apply.
 - Prefer named recipients to large mailing lists.
-- Check the address question in your form. A typing mistake sends the email to a stranger.
+- Check the address question in your form. An address with a typing mistake can still be valid, and belong to a stranger.
 
 ## What about KoboToolbox?
 
