@@ -86,7 +86,7 @@ With both, a full dashboard usually means a second tool, with its own connection
 
 **NexusPortal** has a dashboard builder in the same place as the data:
 
-- **Easy to build.** Add a chart, pick a question, then drag and resize it on the page. There is no formula to write and no export to prepare, so a first dashboard takes minutes.
+- **Easy to build.** Add a chart, pick a question, then drag and resize it on the page. There is no formula to write and no export to prepare, so a first dashboard takes minutes. See [how to create a dashboard](/blog/create-survey-dashboard).
 - **Always up to date.** Charts read the live data, so new submissions and corrections show up without a refresh to schedule.
 - **Responsive.** The layout adapts to computers, tablets and phones, so a field coordinator can check the figures on the move. You don't build a separate mobile version.
 - **Customizable.** Combine key figures, line charts, breakdowns, tables and maps. Set the titles, colours and filters of each chart, and organise a dashboard into several pages.
