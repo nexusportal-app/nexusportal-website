@@ -72,7 +72,7 @@ Typical examples are confirming a registration, or alerting a protection officer
 
 - **ODK** has no email notification that we could find in its documentation. On its forum, the suggested ways are [Zapier or a script](https://forum.getodk.org/t/feature-send-notification-on-new-submission/47017).
 - **KoboToolbox** can [send each new submission to another service](https://support.kobotoolbox.org/rest_services.html), such as Power Automate, which then sends the email. Edits to existing submissions don't trigger it.
-- **NexusPortal** has emails built in. For each form, you write the message, insert answers from the submission, and choose when it is sent, for example on a new submission or an update. You can add conditions, and send it to a fixed address or to one given in the form.
+- **NexusPortal** has emails built in, with a paid plan. For each form, you write the message, insert answers from the submission, and choose when it is sent, for example on a new submission or an update. You can add conditions, and send it to a fixed address or to one given in the form.
 
 ![Setting up an automatic email in NexusPortal](/blog/nexusportal-vs-odk-vs-kobotoolbox/email.webp)
 
@@ -142,7 +142,7 @@ Some details behind the numbers:
 - **Paying yearly is cheaper with ODK and KoboToolbox.** ODK Cloud drops to $199 and $499 per month, and KoboToolbox to $129 and $249 for nonprofits.
 - **ODK's Entities and API access** start with the higher ODK Cloud plan, at $599 per month or $499 billed yearly.
 - **Hosting ODK yourself has a cost too.** There is no subscription, but you pay for the server and [the time to maintain it](https://docs.getodk.org/central-setup/), and you need someone with Linux administration skills.
-- **NexusPortal has no feature tiers.** Dashboards, permissions and the Kobo connection are in every plan, including the free one. A plan covers one workspace, meaning one mission or project.
+- **NexusPortal's free plan has every feature except automatic emails**, which start with the $150 plan. Dashboards, permissions and the Kobo connection are included. A plan covers one workspace, meaning one mission or project.
 
 ## Which one should you choose?
 

@@ -594,7 +594,7 @@ export const m = {
   pricing_: {
     freeTrial: 'Start <b>30-day free trial</b> · No credit card',
     title: 'Start free. Scale when your data grows.',
-    subTitle: `No limits on team size. No feature tiers. No hidden costs. Pricing grows only with your submissions.`,
+    subTitle: `No limits on team size. No hidden costs. Pricing grows with your submissions.`,
     perWorkspace: `Plan applies for one workspace. A workspace is designed for a single mission or project.`,
     // workspaceIs: `A workspace is designed for a single mission or project.`,
     // workspaceBilledSplit: `Each workspace is separate. Capacity limits and prices apply per workspace. A workspace is better designed for one mission.`,
@@ -610,6 +610,7 @@ export const m = {
     maxForms: 'Number of forms',
     maxAutomaticDatabases: 'Auto-generated databases',
     maxDashboards: 'Real-time dashboards',
+    automaticEmails: 'Automatic emails',
     fileStorageGb: 'File storage',
     maxUsers: 'Team members',
     maxGroups: 'User groups',
