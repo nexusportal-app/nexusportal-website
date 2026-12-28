@@ -142,6 +142,17 @@ const features: Feature[] = [
     },
   },
   {
+    id: 'automaticEmails',
+    label: m.pricing_.automaticEmails,
+    category: 'Features',
+    values: {
+      starter: {type: 'boolean', value: false},
+      mission: {type: 'boolean', value: true},
+      impact: {type: 'boolean', value: true},
+      enterprise: {type: 'boolean', value: true},
+    },
+  },
+  {
     id: 'users',
     label: m.pricing_.maxUsers,
     category: 'Accesses Management',

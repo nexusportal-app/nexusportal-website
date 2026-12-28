@@ -56,6 +56,8 @@ export const Footer = () => {
         }}
       >
         <Column>
+          <Link href="/docs">{m.docs_.title}</Link>
+          <Separator />
           <Link href="/blog">{m.blog}</Link>
           <Separator />
           <Link href="/contact">{m.contact}</Link>

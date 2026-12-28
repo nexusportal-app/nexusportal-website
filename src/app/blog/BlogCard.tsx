@@ -6,12 +6,12 @@ import type {PostSummary} from '@/app/blog/postsParser'
 import {Tag} from '@/app/blog/BlogListItem'
 
 export const BlogCard = ({post, priority}: {post: PostSummary; priority?: boolean}) => {
-  const {title, description, date, coverPath, tags} = post.frontmatter
+  const {title, description, date, coverPath, tags, movedTo} = post.frontmatter
   return (
     <Box component="li" sx={{display: 'flex'}}>
       <Box
         component={Link}
-        href={`/blog/${post.slug}`}
+        href={movedTo ?? `/blog/${post.slug}`}
         sx={{
           display: 'flex',
           flexDirection: 'column',

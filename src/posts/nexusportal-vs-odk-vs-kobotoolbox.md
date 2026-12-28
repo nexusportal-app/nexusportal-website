@@ -72,7 +72,7 @@ Typical examples are confirming a registration, or alerting a protection officer
 
 - **ODK** has no email notification that we could find in its documentation. On its forum, the suggested ways are [Zapier or a script](https://forum.getodk.org/t/feature-send-notification-on-new-submission/47017).
 - **KoboToolbox** can [send each new submission to another service](https://support.kobotoolbox.org/rest_services.html), such as Power Automate, which then sends the email. Edits to existing submissions don't trigger it.
-- **NexusPortal** has emails built in. For each form, you write the message, insert answers from the submission, and choose when it is sent, for example on a new submission or an update. You can add conditions, and send it to a fixed address or to one given in the form.
+- **NexusPortal** has emails built in, with a paid plan. For each form, you write the message, insert answers from the submission, and choose when it is sent, for example on a new submission or an update. You can add conditions, and send it to a fixed address or to one given in the form.
 
 ![Setting up an automatic email in NexusPortal](/blog/nexusportal-vs-odk-vs-kobotoolbox/email.webp)
 
@@ -86,7 +86,7 @@ With both, a full dashboard usually means a second tool, with its own connection
 
 **NexusPortal** has a dashboard builder in the same place as the data:
 
-- **Easy to build.** Add a chart, pick a question, then drag and resize it on the page. There is no formula to write and no export to prepare, so a first dashboard takes minutes. See [how to create a dashboard](/blog/create-survey-dashboard).
+- **Easy to build.** Add a chart, pick a question, then drag and resize it on the page. There is no formula to write and no export to prepare, so a first dashboard takes minutes. See [how to create a dashboard](/docs/create-a-dashboard).
 - **Always up to date.** Charts read the live data, so new submissions and corrections show up without a refresh to schedule.
 - **Responsive.** The layout adapts to computers, tablets and phones, so a field coordinator can check the figures on the move. You don't build a separate mobile version.
 - **Customizable.** Combine key figures, line charts, breakdowns, tables and maps. Set the titles, colours and filters of each chart, and organise a dashboard into several pages.
@@ -142,7 +142,7 @@ Some details behind the numbers:
 - **Paying yearly is cheaper with ODK and KoboToolbox.** ODK Cloud drops to $199 and $499 per month, and KoboToolbox to $129 and $249 for nonprofits.
 - **ODK's Entities and API access** start with the higher ODK Cloud plan, at $599 per month or $499 billed yearly.
 - **Hosting ODK yourself has a cost too.** There is no subscription, but you pay for the server and [the time to maintain it](https://docs.getodk.org/central-setup/), and you need someone with Linux administration skills.
-- **NexusPortal has no feature tiers.** Dashboards, permissions and the Kobo connection are in every plan, including the free one. A plan covers one workspace, meaning one mission or project.
+- **NexusPortal's free plan has every feature except automatic emails**, which start with the $150 plan. Dashboards, permissions and the Kobo connection are included. A plan covers one workspace, meaning one mission or project.
 
 ## Which one should you choose?
 
@@ -152,6 +152,6 @@ Some details behind the numbers:
 
 **Choose NexusPortal if** collection already works, but your team loses days on Excel files, mismatched figures, dashboards to rebuild and access requests, or needs strict rules on who sees which data.
 
-You may not have to choose. If you already use KoboToolbox, you can keep collecting with it and [connect your forms to NexusPortal](/blog/connect-kobo) to manage, share and report on the data, without a migration.
+You may not have to choose. If you already use KoboToolbox, you can keep collecting with it and [connect your forms to NexusPortal](/docs/connect-kobotoolbox) to manage, share and report on the data, without a migration.
 
 You can [try NexusPortal for free](https://console.nexusportal.app) or [book a demo](https://www.nexusportal.app/contact).
