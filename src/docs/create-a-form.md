@@ -6,7 +6,7 @@ description: Create a new XLSForm in NexusPortal, add questions and choices, che
 
 A form is a table of questions. NexusPortal uses the [XLSForm](https://xlsform.org) standard, so a form made for KoboToolbox or ODK follows the same structure, and what you learn here also applies there.
 
-If your form already exists in KoboToolbox, don't rebuild it: [connect it](/docs/connect-kobotoolbox) instead. If you have it as an Excel file, create the form as in step 1, then [upload the file](/docs/form-versions#upload-a-file).
+If your form already exists in KoboToolbox, don't rebuild it: [connect it](/docs/connect-kobotoolbox) instead. If you have it as an Excel file, create the form as in step 1, then [upload the file](/docs/form-versions#upload-a-file). If you already have answers, you can then [import them](/docs/import-data).
 
 ## 1. Add the form to the library
 

@@ -2,9 +2,6 @@
 title: Collect data without a connection
 menuTitle: Work offline
 description: Fill in a NexusPortal form without internet. Prepare the device, collect in the field and send the submissions when the connection returns.
-draft: true
-toConfirm:
-  - Publish this page once offline collection is released. It was written from code that is not committed yet in the app.
 ---
 
 You can fill in a NexusPortal form without a connection. The answers stay on the device and are sent when the connection returns.

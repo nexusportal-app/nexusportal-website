@@ -2,11 +2,6 @@
 title: Import data from an Excel file
 menuTitle: Import data
 description: Add submissions to a form from an Excel file, or update existing ones by ID. Template, columns, dates and repeat groups explained.
-draft: true
-toConfirm:
-  - Test an import before publishing. The code sends the rows to KoboToolbox and looks for the form with the wrong identifier, so the import seems to fail for every form.
-  - Whether the import is meant to work for forms built in NexusPortal, or only for forms connected to KoboToolbox.
-  - What the person sees when a row is wrong.
 ---
 
 If your data is in an Excel file, you can add it to a form. You need Admin access.
@@ -45,6 +40,8 @@ Here, the first submission has two household members and the second has one.
 ## 4. Import
 
 Click **Import Data**, then **Upload New Data**, and select your file. Start with two or three rows and check them in the table before you import the rest.
+
+If the form is connected to KoboToolbox, the submissions are added there too.
 
 ## Update existing submissions
 

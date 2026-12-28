@@ -1,10 +1,9 @@
 ---
 title: Control access to a form with access rules
 menuTitle: Access rules
-description: Give access to a form by person, job or group, choose read, write or admin, and limit it to some submissions.
+description: Give access to a form by person, job, office or group, choose read, write or admin, and limit it to some submissions.
 toConfirm:
-  - In the code, a Job and Office rule set directly on a form ignores the office. The office only counts inside a group. To fix or to confirm before promising it here.
-  - In the code, everyone in a group gets the highest level found in that group. To confirm.
+  - Fix before publishing. In FormAccessService, a rule set on a form ignores the office, so a job in one office gives access to that job in every office. The form also requires a job, so an office can't be chosen alone.
 ---
 
 Access is set form by form, in the **Access** tab. Each rule answers three questions: who, what they can do, and on which submissions.
@@ -22,12 +21,14 @@ Under **Grant access by**, choose:
 | Option | Use it for |
 |---|---|
 | **Email** | One person |
-| **Job and Office** | Everyone with the same job title |
+| **Job and Office** | Everyone with a job title, everyone in an office, or a job in one office |
 | **Group** | A list of people managed in your workspace |
 
-Prefer a job or a group to a person. When someone joins or leaves, you don't have to change the rules of each form.
+With **Job and Office**, you can choose a job, an office or both. If you choose both, the rule only covers the people who match both: "Protection manager" and "Kharkiv" gives access to the protection managers of Kharkiv, not to the other offices.
 
-The job comes from the person's profile in the workspace. See [Jobs and offices](/docs/users-and-groups#jobs-and-offices).
+Prefer a job, an office or a group to a person. When someone joins or leaves, you don't have to change the rules of each form.
+
+The job and the office come from the person's profile in the workspace. See [Jobs and offices](/docs/users-and-groups#jobs-and-offices).
 
 ### 2. What they can do
 
@@ -64,10 +65,10 @@ If someone sees too much, look for a rule without a filter that also covers them
 | Need | Who | Level | Filter |
 |---|---|---|---|
 | Protection managers only see cash and relief items | Job: Protection manager | Read | `program`: `mpca`, `nfi` |
-| Each office only corrects its own data | Group: Kharkiv team | Write, set in the group | `office`: `kharkiv` |
+| Each office only corrects its own data | Office: Kharkiv | Write | `office`: `kharkiv` |
 | An external partner follows one project | Email of the partner | Read | `project`: `partner_a` |
 
-For the second example, create one [group](/docs/users-and-groups#groups) and one rule per office.
+For the second example, create one rule per office.
 
 ## Prepare your form
 

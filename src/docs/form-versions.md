@@ -2,8 +2,6 @@
 title: Upload an XLSForm and manage form versions
 menuTitle: Upload and versions
 description: Upload an .xlsx form to NexusPortal, read the warnings, compare it with the current version, then deploy the new version when it is ready.
-toConfirm:
-  - The Share button only shows for unified and aggregated databases in the code, which have no form to fill in. It looks inverted. To confirm, then describe it in Collect data.
 ---
 
 If you prefer to write your form in Excel, or already have an XLSForm file, you can upload it. NexusPortal checks the file, shows what changes, and keeps it as a draft until you deploy it.

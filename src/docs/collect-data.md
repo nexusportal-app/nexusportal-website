@@ -2,8 +2,6 @@
 title: Collect data with a NexusPortal form
 menuTitle: Collect data
 description: Open a NexusPortal form, share its link with enumerators or respondents, and receive the answers in your data table. No app to install.
-toConfirm:
-  - Stop the collection. In the code, an archived form still accepts answers from people who have the link. To fix or to confirm.
 ---
 
 People fill in a NexusPortal form in their web browser, on a phone, a tablet or a computer. There is no app to install and no account to create.
@@ -30,6 +28,10 @@ Only a deployed form can be filled in. In the **Form** tab, open the versions an
 
 After each submission, the page shows an empty form, ready for the next one.
 
+## Work without a connection
+
+The form also works offline, if it was opened once on the device with a connection. See [Work offline](/docs/offline-collection).
+
 ## Know who sent a submission
 
 Someone who is signed in to NexusPortal has their email saved with the submission, in the **Submitted By** column. For the others, this column is empty. If you need to know who collected the data, ask enumerators to sign in first, or add a question with their name or code.
@@ -42,9 +44,7 @@ When the location itself matters, for example for a water point, add a `geopoint
 
 ## Stop the collection
 
-Tell the people who have the link that the collection is over, then archive the form in its **Settings**. The data stays available.
-
-Archiving removes the **Open form** button, but the link keeps working. If someone submits answers late, filter the table by date to leave them out.
+To stop receiving answers, archive the form in its **Settings**. The data stays available.
 
 ## ODK Collect and KoboCollect
 

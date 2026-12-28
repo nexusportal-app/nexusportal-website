@@ -2,8 +2,6 @@
 title: Summarize data in an aggregated database
 menuTitle: Aggregated database
 description: Group submissions by month, region or donor and calculate totals for a donor or cluster report, in a table you can filter and export.
-toConfirm:
-  - "Re-build. The app says it resets the data, but for an aggregated database the code adds the new rows without deleting the old ones. Once fixed, remove the step that deletes the rows."
 ---
 
 An **aggregated database** has one row per group. Where a [unified database](/docs/unified-database) has one row per submission, an aggregated database has, for example, one row per month, region and donor, with the totals.
@@ -55,9 +53,8 @@ Here, `persons` is the repeat group with the household members. The editor sugge
 
 An aggregated database isn't updated by itself. Calculate it again each time you prepare a report:
 
-1. In the **Data** tab, select the rows of the previous calculation and delete them.
-2. In the **Action** tab, click **Re-build**.
-3. Go back to the **Data** tab to see the result.
+1. In the **Action** tab, click **Re-build**. The new rows replace those of the previous calculation.
+2. Open the **Data** tab to see the result.
 
 You need Admin access. With many submissions, it can take a few minutes.
 
@@ -67,4 +64,4 @@ The result has the same tabs as a form. You can filter it, [export it](/docs/exp
 
 ## Check your totals
 
-Add up one calculated column, such as the number of households, and compare it with the number of submissions in the source. If the total is twice as high, the rows of the previous calculation are still there.
+Add up one calculated column, such as the number of households, and compare it with the number of submissions in the source. If the numbers differ, check that every submission has an answer to the questions you group by.

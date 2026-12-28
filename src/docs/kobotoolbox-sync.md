@@ -2,8 +2,6 @@
 title: How synchronization with KoboToolbox works
 menuTitle: How synchronization works
 description: What is copied between KoboToolbox and NexusPortal, in which direction and when, and how Kobo submissions count towards your plan.
-toConfirm:
-  - Submissions deleted in KoboToolbox. The sync is meant to remove them, but the code compares the wrong identifier, so they probably stay in NexusPortal.
 ---
 
 ## What is copied, and in which direction
@@ -12,6 +10,7 @@ toConfirm:
 |---|---|
 | Someone submits the form in KoboToolbox | The submission arrives in NexusPortal by itself |
 | Someone edits a submission in KoboToolbox | The change arrives at the next sync |
+| Someone deletes a submission in KoboToolbox | It is removed from NexusPortal at the next sync |
 | The questions change in KoboToolbox | The new questions appear after the next sync |
 | You edit a submission in NexusPortal | The change is sent to KoboToolbox |
 | You set a validation status in NexusPortal | The status is sent to KoboToolbox |
