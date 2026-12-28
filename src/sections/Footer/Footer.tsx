@@ -4,11 +4,42 @@ import OpenInNew from '@mui/icons-material/OpenInNew'
 import GitHub from '@mui/icons-material/GitHub'
 import {Box} from '@mui/material'
 import {m} from '@/core/i18n'
-import {BoxProps} from '@mui/material/Box'
 import Link from 'next/link'
 import {FooterHealthCheck} from '@/sections/Footer/FooterHealthCheck'
 import {FooterBtn} from '@/sections/Footer/FooterBtn'
 import {FooterCookiePreferences} from '@/sections/Footer/FooterCookiePreferences'
+
+type FooterGroupProps = {
+  title: string
+  links: {href: string; label: string}[]
+}
+
+const footerGroups: FooterGroupProps[] = [
+  {
+    title: m.footer_.product,
+    links: [
+      {href: '/xlsform-editor', label: m.xlsFormEditor},
+      {href: '/kobotoolbox-dashboards', label: m.koboDashboards},
+      {href: '/pricing', label: m.pricing},
+    ],
+  },
+  {
+    title: m.footer_.help,
+    links: [
+      {href: '/docs', label: m.docs_.title},
+      {href: '/blog', label: m.blog},
+      {href: '/contact', label: m.contact},
+    ],
+  },
+  {
+    title: m.footer_.legal,
+    links: [
+      {href: '/legal', label: m.legalNotice},
+      {href: '/privacy', label: m.privacyPolicy},
+      {href: '/terms-of-service', label: m.termOfService},
+    ],
+  },
+]
 
 export const Footer = () => {
   return (
@@ -37,45 +68,20 @@ export const Footer = () => {
       }}
     >
       <Box
+        component="nav"
+        aria-label="Footer"
         sx={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          flexDirection: 'column',
+          display: 'grid',
+          gridTemplateColumns: {xs: 'repeat(2, auto)', sm: 'repeat(3, auto)'},
           justifyContent: 'center',
-          gap: 0.5,
-          textAlign: 'center',
-          // flexDirection: {md: 'column', lg: 'row'},
-          // justifyContent: {md: 'center', lg: 'flex-start'},
-          // gap: {md: .5, lg: 1},
-          // textAlign: {md: 'center', lg: 'left'},
-
-          '& a': {
-            fontWeight: 500,
-          },
+          columnGap: {xs: 2, sm: 5},
+          rowGap: 1.5,
+          mb: 1,
         }}
       >
-        <Column>
-          <Link href="/docs">{m.docs_.title}</Link>
-          <Separator />
-          <Link href="/blog">{m.blog}</Link>
-          <Separator />
-          <Link href="/contact">{m.contact}</Link>
-          <Separator />
-          <Link href="/pricing">{m.pricing}</Link>
-        </Column>
-        <Column>
-          <Link href="/xlsform-editor">{m.xlsFormEditor}</Link>
-          <Separator />
-          <Link href="/kobotoolbox-dashboards">{m.koboDashboards}</Link>
-        </Column>
-        <Column>
-          <Link href="/legal">{m.legalNotice}</Link>
-          <Separator />
-          <Link href="/privacy">{m.privacyPolicy}</Link>
-          <Separator />
-          <Link href="/terms-of-service">{m.termOfService}</Link>
-        </Column>
+        {footerGroups.map(group => (
+          <FooterGroup key={group.title} {...group} />
+        ))}
       </Box>
 
       <Box
@@ -113,21 +119,17 @@ export const Footer = () => {
   )
 }
 
-function Column({sx, ...props}: BoxProps) {
-  return <Box {...props} sx={{flex: 1, display: 'flex', flexDirection: 'row', gap: 0.5, ...sx}} />
-}
-
-const Separator = (props: BoxProps) => {
+function FooterGroup({title, links}: FooterGroupProps) {
   return (
-    <Box
-      {...props}
-      sx={
-        {
-          // display: {xs: 'none', sm: 'inline'},
-        }
-      }
-    >
-      •
+    <Box>
+      <Box sx={{fontWeight: 700, fontSize: '0.875em', opacity: .7, letterSpacing: '1px', textTransform: 'uppercase', mb: 0.5}}>{title}</Box>
+      <Box component="ul" aria-label={title} sx={{listStyle: 'none', m: 0, p: 0}}>
+        {links.map(link => (
+          <Box component="li" key={link.href} sx={{py: 0.25, fontWeight: 500, color: 'text.disabled'}}>
+            <Link href={link.href}>{link.label}</Link>
+          </Box>
+        ))}
+      </Box>
     </Box>
   )
 }

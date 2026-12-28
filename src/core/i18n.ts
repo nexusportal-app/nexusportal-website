@@ -44,6 +44,11 @@ export const m = {
   legalNotice: 'Legal Notice',
   privacyPolicy: 'Privacy Policy',
   termOfService: 'Terms of Service',
+  footer_: {
+    product: 'Product',
+    help: 'Help',
+    legal: 'Legal',
+  },
   blog: 'Resources',
   blog_: {
     metaTitle: `Resources: guides on KoboToolbox, XLSForm and data management | ${appName}`,
@@ -831,7 +836,6 @@ export const m = {
       title: 'Try it with one of your Kobo forms',
       desc: 'Start for free, or show us your current report and we will look at it together.',
     },
-    trademarks: `${appName} is not affiliated with KoboToolbox or Microsoft.`,
   },
   pricing: 'Pricing',
   pricing_: {

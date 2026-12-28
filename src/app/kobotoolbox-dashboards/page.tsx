@@ -240,7 +240,6 @@ export default function KoboDashboardsPage() {
         </DarkBackground>
       </main>
       <Footer />
-      <Box sx={{px: 1, pb: 1, textAlign: 'center', fontSize: '.8rem', color: 'text.secondary'}}>{t.trademarks}</Box>
     </>
   )
 }
