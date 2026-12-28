@@ -21,6 +21,8 @@ type Ctx = {
 
 const AnalyticsContext = createContext<Ctx | null>(null)
 
+const isOptedOut = () => document.cookie.split('; ').some(r => r.startsWith(appConf.analytic.optOutCookieName + '='))
+
 export function AnalyticsProvider({children}: {children: React.ReactNode}) {
   const pathname = usePathname()
 
@@ -31,7 +33,8 @@ export function AnalyticsProvider({children}: {children: React.ReactNode}) {
   const enabled =
     process.env.NODE_ENV === 'production' &&
     typeof window !== 'undefined' &&
-    !appConf.analytic.disabledHosts.includes(window.location.hostname)
+    !appConf.analytic.disabledHosts.includes(window.location.hostname) &&
+    !isOptedOut()
 
   useEffect(() => {
     const raw = document.cookie

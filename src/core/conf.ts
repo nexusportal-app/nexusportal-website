@@ -10,5 +10,6 @@ export const appConf = {
     googleId: 'G-NRE24QKY6F',
     disabledHosts: ['localhost', '127.0.0.1'],
     cookieName: `cookie-consent`,
+    optOutCookieName: `np-no-tracking`,
   },
 }
