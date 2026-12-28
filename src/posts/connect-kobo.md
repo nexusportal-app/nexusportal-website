@@ -7,5 +7,6 @@ tags:
   - Documentation
   - KoboToolbox
 author: Alexandre Annic -- Software Engineer
+hidden: true
 movedTo: /docs/connect-kobotoolbox
 ---

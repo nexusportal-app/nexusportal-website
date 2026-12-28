@@ -7,6 +7,6 @@ tags:
   - Documentation
   - KoboToolbox
 author: Alexandre Annic -- Software Engineer
-hidden: false
+hidden: true
 movedTo: /docs/create-a-dashboard
 ---

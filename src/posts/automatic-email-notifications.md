@@ -6,6 +6,6 @@ coverPath: "/blog/automatic-email-notifications/cover.jpg"
 tags:
   - Documentation
 author: Alexandre Annic -- Software Engineer
-hidden: false
+hidden: true
 movedTo: /docs/email-notifications
 ---
