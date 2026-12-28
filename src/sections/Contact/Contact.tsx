@@ -2,6 +2,7 @@ import {Section} from '@/shared/Section'
 import {Box} from '@mui/material'
 import {m} from '@/core/i18n'
 import {SectionTitle} from '@/shared/SectionTitle'
+import {BtnBookDemo} from '@/shared/BtnBookDemo'
 import {SectionSubTitle} from '@/shared/SectionSubTitle'
 
 export const Contact = () => {
@@ -37,6 +38,9 @@ export const Contact = () => {
           }}
           dangerouslySetInnerHTML={{__html: m.contactSection_.paragraph}}
         />
+        <Box sx={{display: 'flex', justifyContent: 'center'}}>
+          <BtnBookDemo />
+        </Box>
       </Box>
     </Section>
   )
