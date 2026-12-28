@@ -13,7 +13,7 @@ export const BtnExplore = (props: ButtonProps<'a'>) => {
   return (
     <Button
       onClick={handleClick}
-      href={appConf.demoUrl}
+      href={appConf.consoleUrl}
       target="_blank"
       rel="noopener"
       variant="contained"
