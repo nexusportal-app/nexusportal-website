@@ -3,6 +3,8 @@ import type {ReactNode} from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import {Box} from '@mui/material'
+import CheckCircle from '@mui/icons-material/CheckCircle'
+import RemoveCircle from '@mui/icons-material/RemoveCircleOutline'
 import {appConf} from '@/core/conf'
 import {m} from '@/core/i18n'
 import {FaqCard} from '@/sections/Faq/FaqCard'
@@ -14,9 +16,9 @@ import {DarkBackground} from '@/shared/DarkBackground'
 import {Section} from '@/shared/Section'
 import {SectionTitle} from '@/shared/SectionTitle'
 
-const t = m.koboDashboards_
-const url = `${appConf.websiteUrl}/kobotoolbox-dashboards`
-const images = [`${appConf.websiteUrl}/kobotoolbox-dashboards/cover.jpg`]
+const t = m.powerBiAlternative_
+const url = `${appConf.websiteUrl}/power-bi-alternative-for-kobotoolbox`
+const images = [`${appConf.websiteUrl}/power-bi-alternative-for-kobotoolbox/cover.jpg`]
 
 export const metadata: Metadata = {
   title: t.metaTitle,
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {title: t.metaTitle, description: t.metaDescription, url, images},
 }
 
-export default function KoboDashboardsPage() {
+export default function PowerBiAlternativePage() {
   return (
     <>
       <main>
@@ -58,13 +60,13 @@ export default function KoboDashboardsPage() {
               {t.subTitle}
             </Box>
             <Box sx={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 1}}>
-              <BtnExplore />
+              <BtnExplore href={appConf.demoUrl} />
               <BtnSignUp />
             </Box>
             <Box component="figure" sx={{m: 0, mt: 3}}>
               <a href={appConf.demoUrl} target="_blank" rel="noopener">
                 <Screenshot
-                  src="/kobotoolbox-dashboards/dashboard.webp"
+                  src="/power-bi-alternative-for-kobotoolbox/dashboard.webp"
                   height={704}
                   width={1258}
                   alt={t.demoAlt}
@@ -129,7 +131,7 @@ export default function KoboDashboardsPage() {
             </Box>
             <Box component="figure" sx={{m: 0}}>
               <Screenshot
-                src="/kobotoolbox-dashboards/filter.webp"
+                src="/power-bi-alternative-for-kobotoolbox/filter.webp"
                 height={454}
                 width={946}
                 alt={t.features.imageAlt}
@@ -149,72 +151,26 @@ export default function KoboDashboardsPage() {
           >
             {t.comparison.desc}
           </Box>
-          {/* Focusable, so that the table can also be scrolled with the keyboard on small screens */}
-          <Box role="region" aria-label={t.comparison.title} tabIndex={0} sx={{overflowX: 'auto'}}>
-            <Box
-              component="table"
-              sx={{
-                width: '100%',
-                minWidth: 760,
-                tableLayout: 'fixed',
-                borderCollapse: 'collapse',
-                'th, td': {
-                  p: 0.75,
-                  textAlign: 'left',
-                  verticalAlign: 'top',
-                  borderBottom: '1px solid',
-                  borderColor: 'divider',
-                },
-              }}
-            >
-              <colgroup>
-                <col style={{width: '16%'}} />
-                <Box component="col" sx={{backgroundColor: 'background.paper'}} />
-              </colgroup>
-              <thead>
-                <tr>
-                  <td />
-                  {t.comparison.columns.map(_ => (
-                    <th key={_} scope="col">
-                      {_}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {t.comparison.rows.map(row => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    {row.values.map((value, i) => (
-                      <td key={i}>{value}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </Box>
-          </Box>
-          <Box
-            sx={{
-              mt: 1,
-              fontSize: '.9rem',
-              color: 'text.secondary',
-              a: {color: 'primary.main'},
-            }}
-          >
-            {t.comparison.sources}{' '}
-            {t.comparison.sourceLinks.map((_, i) => (
-              <span key={_.href}>
-                {i > 0 && ', '}
-                <a href={_.href} target="_blank" rel="noopener">
-                  {_.label}
-                </a>
-              </span>
-            ))}
-            .
-          </Box>
-          <Box sx={{mt: 1}}>
-            <TextLink href="/blog/nexusportal-vs-odk-vs-kobotoolbox">{t.comparison.link}</TextLink>
-          </Box>
+          <ComparisonTable />
+          {/*<Box*/}
+          {/*  sx={{*/}
+          {/*    mt: 1,*/}
+          {/*    fontSize: '.9rem',*/}
+          {/*    color: 'text.secondary',*/}
+          {/*    a: {color: 'primary.main'},*/}
+          {/*  }}*/}
+          {/*>*/}
+          {/*  {t.comparison.sources}{' '}*/}
+          {/*  {t.comparison.sourceLinks.map((_, i) => (*/}
+          {/*    <span key={_.href}>*/}
+          {/*      {i > 0 && ', '}*/}
+          {/*      <a href={_.href} target="_blank" rel="noopener">*/}
+          {/*        {_.label}*/}
+          {/*      </a>*/}
+          {/*    </span>*/}
+          {/*  ))}*/}
+          {/*  .*/}
+          {/*</Box>*/}
         </Section>
 
         <Section sx={{pt: 0}}>
@@ -273,6 +229,91 @@ function TextLink({href, children}: {href: string; children: ReactNode}) {
   return (
     <Box component="span" sx={{a: {color: 'primary.main', fontWeight: 700}, 'a:hover': {textDecoration: 'underline'}}}>
       <Link href={href}>{children}</Link>
+    </Box>
+  )
+}
+
+/** On phones, each row shows its label above the two cells. The roles keep it a table for screen readers. */
+function ComparisonTable() {
+  const {title, columns, rows, winLabel, extraWorkLabel} = t.comparison
+  return (
+    <Box
+      component="table"
+      role="table"
+      aria-label={title}
+      sx={{
+        width: '100%',
+        tableLayout: 'fixed',
+        borderCollapse: 'separate',
+        borderSpacing: 0,
+        display: {xs: 'block', sm: 'table'},
+        'thead, tbody': {display: {xs: 'block', sm: 'table-row-group'}},
+        tr: {display: {xs: 'grid', sm: 'table-row'}, gridTemplateColumns: '1fr 1fr'},
+        'th, td': {p: {xs: 0.75, sm: 1}, textAlign: 'left', verticalAlign: 'top'},
+        'tbody th, tbody td': {borderTop: {sm: '1px solid'}, borderColor: {sm: 'divider'}},
+        'tbody th': {gridColumn: '1 / -1', pb: {xs: 0.25, sm: 1}, pt: {xs: 1.25, sm: 1}},
+        'thead td': {display: {xs: 'none', sm: 'table-cell'}, width: {sm: 130, md: 180}},
+        'thead th': {fontSize: '1.2rem'},
+        '.win': {backgroundColor: 'color-mix(in srgb, var(--main-palette-primary-main) 9%, transparent)'},
+        'thead .win': {color: 'primary.main', borderRadius: '16px 16px 0 0'},
+        'tbody td': {borderRadius: {xs: '12px', sm: 0}},
+        'tbody tr:last-of-type .win': {borderRadius: {xs: '12px', sm: '0 0 16px 16px'}},
+      }}
+    >
+      <thead role="rowgroup">
+      <tr role="row">
+        <td role="cell" />
+        <th role="columnheader" scope="col" className="win">
+          {columns[0]}
+        </th>
+        <th role="columnheader" scope="col">
+          {columns[1]}
+        </th>
+      </tr>
+      </thead>
+      <tbody role="rowgroup">
+      {rows.map(row => (
+        <tr key={row.label} role="row">
+          <th role="rowheader" scope="row">
+            {row.label}
+          </th>
+          <td role="cell" className="win">
+            <ComparisonCell {...row.nexusPortal} icon={<CheckCircle color="success" titleAccess={winLabel} />} />
+          </td>
+          <td role="cell">
+            <ComparisonCell
+              {...row.powerBi}
+              muted
+              icon={<RemoveCircle color="warning" titleAccess={extraWorkLabel} />}
+            />
+          </td>
+        </tr>
+      ))}
+      </tbody>
+    </Box>
+  )
+}
+
+function ComparisonCell({
+  icon,
+  verdict,
+  detail,
+  muted,
+}: {
+  icon: ReactNode
+  verdict: string
+  detail: string
+  muted?: boolean
+}) {
+  return (
+    <Box sx={{display: 'flex', alignItems: 'flex-start', gap: 0.5, opacity: muted ? .8 : undefined}}>
+      <Box sx={{mt: .25}}>
+        {icon}
+      </Box>
+      <div>
+        <Box sx={{fontSize: '.9rem', fontWeight: 500}}>{verdict}</Box>
+        <Box sx={{fontSize: '.9rem', color: 'text.secondary'}}>{detail}</Box>
+      </div>
     </Box>
   )
 }

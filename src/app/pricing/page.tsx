@@ -1,5 +1,5 @@
 import type {Metadata} from 'next'
-import {Box, Button, Grid, SvgIconProps, Tooltip} from '@mui/material'
+import {Box, Button, Grid, Tooltip} from '@mui/material'
 import {formatLargeNumber, formatPrice, m} from '@/core/i18n'
 import Check from '@mui/icons-material/CheckCircleOutline'
 import DoNotDisturb from '@mui/icons-material/DoNotDisturbOnOutlined'
@@ -360,7 +360,7 @@ function Header({planId, plan, index}: {planId: PlanId; plan: Plan; index: numbe
 function FeatureValueCell({value}: {value: FeatureValue}) {
   switch (value.type) {
     case 'boolean':
-      return value.value ? <CheckIcon color="success" /> : <DoNotDisturb color="disabled" />
+      return value.value ? <Check sx={{fontSize: 18}} color="success" /> : <DoNotDisturb sx={{fontSize: 18}} color="disabled" />
 
     case 'limit':
       return (
@@ -379,10 +379,6 @@ function FeatureValueCell({value}: {value: FeatureValue}) {
 
 function Row({children}: {children: React.ReactNode}) {
   return <Box sx={{display: 'flex', fontWeight: 500, '&:not(:last-of-type)': {mb: 1}}}>{children}</Box>
-}
-
-function CheckIcon(props: SvgIconProps) {
-  return <Check sx={{fontSize: 18}} {...props} />
 }
 
 function Price({price, sx}: {price?: number; sx?: any}) {

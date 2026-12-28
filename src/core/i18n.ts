@@ -49,7 +49,7 @@ export const m = {
     help: 'Help',
     legal: 'Legal',
   },
-  blog: 'Resources',
+  blog: 'Blog',
   blog_: {
     metaTitle: `Resources: guides on KoboToolbox, XLSForm and data management | ${appName}`,
     description: 'Guides and articles on data collection and information management for humanitarian teams.',
@@ -696,16 +696,16 @@ export const m = {
       },
     ],
   },
-  koboDashboards: 'KoboToolbox dashboards',
-  koboDashboards_: {
-    metaTitle: `KoboToolbox dashboards without Power BI | ${appName}`,
+  powerBiAlternative: 'Power BI alternative',
+  powerBiAlternative_: {
+    metaTitle: `Power BI alternative for KoboToolbox dashboards | ${appName}`,
     metaDescription:
-      'Turn your KoboToolbox forms into live dashboards with maps, charts and filters. No export, no Power BI. See a live example without an account.',
-    title: 'KoboToolbox dashboards, without Power BI',
+      'Turn your KoboToolbox data into live dashboards with maps, charts and filters, without Power BI. Nothing to export or refresh. Try the live demo.',
+    title: 'Turn your Kobo data into live dashboards, without Power BI',
     subTitle:
-      'Connect your Kobo forms and build a live dashboard in minutes. Your team keeps collecting in KoboToolbox, and there is no file to export.',
+      'Connect your KoboToolbox forms, add your charts and share a link. No exports to refresh and no separate BI tool to learn.',
     demoAlt: 'Protection monitoring dashboard with key figures, a map of Ukraine by region and household status',
-    demoCaption: 'A real dashboard with sample data. Click it to try it, no account needed.',
+    demoCaption: 'Live demo with sample data. Click it to explore, no account needed.',
     steps: {
       title: 'From Kobo form to dashboard in three steps',
       list: [
@@ -751,64 +751,132 @@ export const m = {
       ],
       link: 'See all the charts and maps',
       imageAlt: 'The same dashboard after a click on one region of the map: every figure now covers that region only',
-      imageCaption: 'After a click on one region, every figure covers that region only. Sample data.',
+      imageCaption: 'After a click on one region, every figure covers that region only.',
     },
     comparison: {
-      title: 'Kobo reports, Power BI or NexusPortal?',
-      desc: `Kobo's own reports are enough to check one survey. Power BI goes further for advanced data modeling. NexusPortal is for teams who want a dashboard to share, without a second tool to maintain.`,
-      columns: [appName, 'KoboToolbox reports', 'Power BI'],
+      title: `${appName} or Power BI for your Kobo data?`,
+      desc: 'Go from your Kobo form to a live dashboard with charts, maps and key figures. No separate BI tool to learn, and you can change it yourself whenever your needs change.',
+      columns: [appName, 'Power BI'],
+      winLabel: 'Advantage',
+      extraWorkLabel: 'Possible, with extra work',
       rows: [
         {
-          label: 'Setup',
-          values: [
-            'Connect your Kobo account and choose your forms',
-            'Nothing to set up',
-            'Paste an export link for each form in Power BI Desktop, which only runs on Windows',
-          ],
-        },
-        {
-          label: 'What you can build',
-          values: [
-            'A dashboard with key figures, charts, maps, tables and text, in several sections',
-            'A chart and a table for each question, which you can group by another question',
-            'Almost any report, with data modeling and formulas',
-          ],
-        },
-        {
           label: 'New submissions',
-          values: [
-            'Arrive by themselves',
-            'Already in KoboToolbox',
-            'Arrive at each refresh. With Power BI Pro, you can schedule up to 8 a day',
-          ],
+          nexusPortal: {verdict: 'Arrive by themselves', detail: 'No refresh to schedule, nothing to keep running'},
+          powerBi: {
+            verdict: 'Refresh to set up and watch',
+            detail:
+              '8 a day at most on a Pro schedule. A renamed or deleted question can make it fail, and it pauses after two months without a visit',
+          },
+        },
+        {
+          label: 'Connecting Kobo',
+          nexusPortal: {verdict: 'One connection', detail: 'Connect your Kobo account once, then pick your forms'},
+          powerBi: {
+            verdict: 'One link per form',
+            detail: 'Each form needs its own export link, in a desktop app that only runs on Windows',
+          },
+        },
+        {
+          label: 'Building',
+          nexusPortal: {verdict: 'Drag and drop', detail: 'Choose a chart and a question, then place it on the page'},
+          powerBi: {
+            verdict: 'Data to prepare first',
+            detail: 'Import it, work on it in Power Query, then build each visual',
+          },
+        },
+        {
+          label: 'Consistent design',
+          nexusPortal: {
+            verdict: 'Consistent by default',
+            detail: 'One theme for the whole dashboard, and charts that snap to the same grid',
+          },
+          powerBi: {
+            verdict: 'Aligned by hand',
+            detail: 'Place and size the visuals yourself, page after page, chart after chart',
+          },
+        },
+        {
+          label: 'On a phone',
+          nexusPortal: {verdict: 'Adapts by itself', detail: 'No second version to design'},
+          powerBi: {
+            verdict: 'Second layout to build',
+            detail: 'One to create for each page. Not available with public links',
+          },
+        },
+        {
+          label: 'Large data',
+          nexusPortal: {
+            verdict: 'Loads only what it needs',
+            detail: 'Just the answers its charts use, with no data model to optimize',
+          },
+          powerBi: {
+            verdict: 'Slows down with volume',
+            detail: 'The more data a visual shows, the slower it loads. With Pro, a data model stops at 1 GB',
+          },
+        },
+        {
+          label: 'Several languages',
+          nexusPortal: {
+            verdict: 'One dashboard for all',
+            detail: 'Answers use the translations of your form, and each reader picks a language',
+          },
+          powerBi: {
+            verdict: 'One copy per language',
+            detail: "Duplicate your dashboard, change the labels and maintain the copy to ensure it doesn't diverge",
+          },
         },
         {
           label: 'Sharing',
-          values: [
-            'A link that opens without an account',
-            'People who can view the submissions of the project, or a PDF',
-            'A public link, if your administrator allows it, or access through Power BI',
-          ],
+          nexusPortal: {verdict: 'Just send a link', detail: 'Your readers need no account and no license'},
+          powerBi: {
+            verdict: 'Admin or licenses needed',
+            detail:
+              'A public link if your administrator enables it. Otherwise, each reader needs a paid license, unless your organization has Premium or Fabric capacity',
+          },
         },
         {
-          label: 'Best for',
-          values: [
-            'Sharing live figures with your team, partners and donors',
-            'Checking the answers of one survey',
-            'Teams with a Power BI specialist',
-          ],
+          label: 'Price',
+          nexusPortal: {verdict: 'One plan for the team', detail: 'Unlimited users, and free to start'},
+          powerBi: {
+            verdict: 'Paid per user',
+            detail: 'Everyone who publishes for the team needs a Pro or Premium Per User license',
+          },
         },
       ],
-      sources: 'Checked on 28 December 2026. Sources:',
+      sources: 'Sources:',
       sourceLinks: [
-        {label: 'KoboToolbox reports', href: 'https://support.kobotoolbox.org/creating_custom_reports.html'},
         {label: 'KoboToolbox with Power BI', href: 'https://support.kobotoolbox.org/connect_excel_powerbi.html'},
         {
           label: 'Power BI public links',
           href: 'https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-publish-to-web',
         },
+        {
+          label: 'Power BI sharing and licenses',
+          href: 'https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-share-dashboards',
+        },
+        {
+          label: 'Power BI in several languages',
+          href: 'https://learn.microsoft.com/en-us/power-bi/guidance/multiple-language-translation',
+        },
+        {label: 'Power BI refresh', href: 'https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data'},
+        {
+          label: 'Power BI mobile layout',
+          href: 'https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-create-mobile-optimized-report-mobile-layout-view',
+        },
+        {
+          label: 'Power BI alignment',
+          href: 'https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-gridlines-snap-to-grid',
+        },
+        {
+          label: 'Power BI performance',
+          href: 'https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization',
+        },
+        {
+          label: 'Power BI model size',
+          href: 'https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction',
+        },
       ],
-      link: 'Read the full comparison of KoboToolbox, ODK and NexusPortal',
     },
     faq: [
       {
@@ -817,15 +885,15 @@ export const m = {
       },
       {
         question: 'How fresh are the figures?',
-        answer: `<p>New submissions arrive by themselves. If someone edits or deletes a submission in KoboToolbox, the change arrives at the next sync, which runs every night. You can also click <b>Sync</b> at any time.</p>`,
+        answer: `<p>New submissions arrive by themselves. Changes made to older ones in KoboToolbox are synced every night, or as soon as you click <b>Sync</b>.</p>`,
       },
       {
         question: 'Can one dashboard combine several Kobo forms?',
-        answer: `<p>Yes. You first bring the forms together in a <a href="/docs/unified-database">unified database</a>, then build the dashboard from it. This works even if the forms use different names and choices, but it takes more preparation than a dashboard on one form.</p>`,
+        answer: `<p>Yes. Bring your forms together in one <a href="/docs/unified-database">unified database</a>, then build a single dashboard on top, so your team sees the whole picture in one place.</p>`,
       },
       {
         question: 'Who can see a published dashboard?',
-        answer: `<p>Anyone who has its link. Publish only figures that can be seen outside your team, and <a href="/docs/publish-a-dashboard#before-you-share-it-widely">look for small numbers</a> that could identify someone. Before you publish, only the members of your workspace can see the dashboard.</p>`,
+        answer: `<p>You decide: share it with anyone who has the link, or keep it private to your team.</p>`,
       },
       {
         question: 'Is it free?',

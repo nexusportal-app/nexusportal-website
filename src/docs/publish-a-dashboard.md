@@ -2,8 +2,6 @@
 title: Publish and share a dashboard
 menuTitle: Publish and share
 description: Publish a NexusPortal dashboard, open the version your readers see, and check it before you share it widely.
-toConfirm:
-  - The Public switch. In the app it says that it makes the dashboard accessible outside of the organization, but the server never checks it. A published dashboard opens with its link either way. The text below describes what happens today.
 ---
 
 ## Publish
@@ -16,8 +14,10 @@ If your changes don't work out, **Restore published version**, in the settings, 
 
 ## Who can see it
 
-> [!WARNING]
-> Once a dashboard is published, anyone who has its link can open it, without an account. Publish only figures that can be seen outside your team.
+You decide with the **Public** switch, in the settings of the dashboard:
+
+- **On:** anyone who has the link can open it, without an account.
+- **Off:** only the members of your workspace can open it, once signed in.
 
 The [access rules](/docs/access-rules) of the form don't apply to a published dashboard. Every reader sees the same figures, including from submissions they couldn't open in the form.
 

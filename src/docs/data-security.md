@@ -30,7 +30,7 @@ An admin can delete a form, a dashboard or a whole workspace. A workspace has to
 - **Collect less.** The safest data is the data you don't ask for. Remove the questions nobody uses.
 - **Limit access.** Use [access rules](/docs/access-rules) with a filter for sensitive forms, and prefer jobs or groups to individual emails.
 - **Watch what leaves the platform.** A copied table or an [automatic email](/docs/email-notifications) is no longer covered by your access rules.
-- **Treat published dashboards as public.** They open with their link, without an account. See [Who can see it](/docs/publish-a-dashboard#who-can-see-it).
+- **Choose who opens your dashboards.** Anyone who has the link, or only the members of your workspace. See [Who can see it](/docs/publish-a-dashboard#who-can-see-it).
 - **Check small numbers.** A [published dashboard](/docs/publish-a-dashboard#before-you-share-it-widely) can identify someone without showing a name.
 
 ## Report a problem
