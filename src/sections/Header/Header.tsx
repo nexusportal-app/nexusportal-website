@@ -61,8 +61,8 @@ export const headerGradiant = `
 `
 
 const headerLinks = [
-  {href: appConf.xlsFormEditorUrl, message: (m: Message) => m.xlsFormEditor, openInNew: true, isNew: true},
-  {href: '/docs', message: (m: Message) => m.docs},
+  {href: appConf.xlsFormEditorUrl, message: (m: Message) => m.xlsFormEditor, openInNew: true},
+  {href: '/docs', message: (m: Message) => m.docs, isNew: true},
   {href: '/blog', message: (m: Message) => m.blog},
   {href: '/contact', message: (m: Message) => m.contact},
   {href: '/pricing', message: (m: Message) => m.pricing},
