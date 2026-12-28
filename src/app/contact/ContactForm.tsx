@@ -37,7 +37,11 @@ export const ContactForm = () => {
 
   useEffect(() => {
     if (!state) return
-    if (state.success) formRef.current?.reset()
+    if (state.success) {
+      formRef.current?.reset()
+      // gtag only exists once the visitor has accepted analytics
+      window.gtag?.('event', 'generate_lead', {form: 'contact'})
+    }
     resetTurnstile()
     setToken(null)
     setSnackbarOpen(true)

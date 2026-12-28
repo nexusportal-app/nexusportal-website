@@ -62,7 +62,7 @@ export const Page = ({title, noAnimation, subTitle, width, sx, children, ...prop
         }}
         {...props}
       >
-        {title && <SectionTitle>{title}</SectionTitle>}
+        {title && <SectionTitle component="h1">{title}</SectionTitle>}
         {subTitle && <SectionSubTitle sx={{mt: -2}}>{subTitle}</SectionSubTitle>}
 
         {children}

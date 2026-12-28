@@ -70,8 +70,10 @@ export const Banner = () => {
             mt: -1,
             fontSize: {xs: '1.2rem', sm: '1.4rem'},
           }}
-          dangerouslySetInnerHTML={{__html: m.heroTitleSub}}
-        />
+        >
+          <div dangerouslySetInnerHTML={{__html: m.heroTitleSub}}></div>
+          {/*<Box sx={{opacity: .65}} dangerouslySetInnerHTML={{__html: m.heroProof}}></Box>*/}
+        </Box>
 
         <Box>
           <AutoScroll

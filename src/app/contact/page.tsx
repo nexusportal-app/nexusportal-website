@@ -1,10 +1,26 @@
+import type {Metadata} from 'next'
 import {Page} from '@/shared/Page'
 import {Box, Card, CardContent, Divider, Grid, ThemeProvider} from '@mui/material'
 import {m} from '@/core/i18n'
+import {appConf} from '@/core/conf'
 import Star from '@mui/icons-material/Star'
 import {darkTheme} from '@/core/theme'
 import {BoxProps} from '@mui/material/Box'
 import {ContactForm} from '@/app/contact/ContactForm'
+
+const url = `${appConf.websiteUrl}/contact`
+
+export const metadata: Metadata = {
+  title: m.contact_.metaTitle,
+  description: m.contact_.metaDescription,
+  alternates: {canonical: url},
+  openGraph: {
+    title: m.contact_.metaTitle,
+    description: m.contact_.metaDescription,
+    url,
+    images: [`${appConf.websiteUrl}/ss3/ss-dashboard.png`],
+  },
+}
 
 export default function ContactPage() {
   return (

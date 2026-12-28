@@ -1,3 +1,4 @@
+import type {Metadata} from 'next'
 import {Box, Button, Grid, SvgIconProps, Tooltip} from '@mui/material'
 import {formatLargeNumber, formatPrice, m} from '@/core/i18n'
 import Check from '@mui/icons-material/CheckCircleOutline'
@@ -16,6 +17,20 @@ import {Section} from '@/shared/Section'
 import {Faq} from '@/sections/Faq/Faq'
 import {appConf} from '@/core/conf'
 import {BtnScrollTo} from '@/sections/Header/BtnContact'
+
+const url = `${appConf.websiteUrl}/pricing`
+
+export const metadata: Metadata = {
+  title: m.pricing_.metaTitle,
+  description: m.pricing_.metaDescription,
+  alternates: {canonical: url},
+  openGraph: {
+    title: m.pricing_.metaTitle,
+    description: m.pricing_.metaDescription,
+    url,
+    images: [`${appConf.websiteUrl}/ss3/ss-dashboard.png`],
+  },
+}
 
 type PlanId = 'starter' | 'mission' | 'impact' | 'enterprise'
 

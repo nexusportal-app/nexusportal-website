@@ -26,8 +26,14 @@ export const m = {
   // heroTitleSub2: 'NexusPortal structures your data - so reports stay clean and always ready.',
   heroTitleSub:
     'Information management platform helping humanitarian teams <b>organize and protect data</b> without messy, time-consuming work.',
+  //heroProof: `Built in the <b>Danish Refugee Council's Ukraine</b> mission to bring order to 200+ Kobo forms.`,
   heroTitleSubRaw:
     'Information management platform helping humanitarian teams organize and protect data without messy, time-consuming work.',
+  home_: {
+    metaTitle: `${appName}: humanitarian data management for KoboToolbox teams`,
+    metaDescription:
+      'Combine your KoboToolbox forms, control who sees what and build live dashboards. Information management platform for humanitarian teams. Free to start.',
+  },
   key1: 'Collect & Import',
   key2: 'Transform & Report',
   key3: 'Visualize & Analyze',
@@ -369,10 +375,13 @@ export const m = {
     title: 'Contact Us',
     paragraph:
       `<p>Curious how teams operating in Ukraine reduced days of manual reporting to just a few clicks, while keeping data reliable?</p>` +
-      `Request a live demo by emailing <a href="mailto:contact@nexusportal.app">contact@nexusportal.app</a>.`,
+      `Book a live demo, or write to <a href="mailto:contact@nexusportal.app">contact@nexusportal.app</a>.`,
   },
   contact: 'Contact',
   contact_: {
+    metaTitle: `Book a demo | ${appName}`,
+    metaDescription:
+      'Book a short demo of NexusPortal, or ask us a question. Tell us which tools you use today and what makes your reporting difficult.',
     submitErrorCaptcha: `Verification failed. Please try again.`,
     arguments: {
       title: 'Start for free',
@@ -592,6 +601,9 @@ export const m = {
   },
   pricing: 'Pricing',
   pricing_: {
+    metaTitle: `Pricing: free plan, paid from $150/month | ${appName}`,
+    metaDescription:
+      'NexusPortal is free up to 500 submissions per month. Paid plans start at $150 per month, with unlimited forms, dashboards and team members.',
     freeTrial: 'Start <b>30-day free trial</b> · No credit card',
     title: 'Start free. Scale when your data grows.',
     subTitle: `No limits on team size. No hidden costs. Pricing grows with your submissions.`,
