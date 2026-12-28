@@ -8,7 +8,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const docs = (await getDocs()).filter(_ => !_.draft)
 
   return [
-    ...['', '/pricing', '/docs', '/blog', '/contact'].map(path => ({url: `${appConf.websiteUrl}${path}`})),
+    ...['', '/pricing', '/xlsform-editor', '/kobotoolbox-dashboards', '/docs', '/blog', '/contact'].map(path => ({
+      url: `${appConf.websiteUrl}${path}`,
+    })),
     ...docs.map(doc => ({url: `${appConf.websiteUrl}${doc.href}`})),
     ...posts.map(post => ({
       url: `${appConf.websiteUrl}/blog/${post.slug}`,

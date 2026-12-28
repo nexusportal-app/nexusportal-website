@@ -72,6 +72,98 @@ export const m = {
     toConfirmNotice: 'Only visible on your computer.',
   },
   xlsFormEditor: 'XLSForm Editor',
+  xlsFormEditor_: {
+    metaTitle: `Free XLSForm editor for KoboToolbox and ODK | ${appName}`,
+    metaDescription:
+      'Edit, check and preview your XLSForm online. Finds errors as you work, suggests question names in formulas, and downloads an .xlsx file. Free, no account.',
+    title: 'Free XLSForm editor',
+    subTitle: 'Write, check and preview your KoboToolbox and ODK forms in your browser.',
+    open: 'Open the editor',
+    openHint: 'Standalone web app. Free, no account needed.',
+    coverAlt: 'The XLSForm editor: the questions in a table on the left, the form as people will see it on the right',
+    features: [
+      {
+        title: 'Find errors before you upload',
+        desc: `In Excel, you only discover a typo when KoboToolbox or ODK refuses the file. Here, the form is checked after each change, and a message names what is wrong. The check uses pyxform, the converter that KoboToolbox and ODK use.`,
+        image: {
+          src: '/docs/preview-error.webp',
+          alt: 'The editor explains that a condition uses a question that no longer exists',
+          width: 875,
+          height: 422,
+        },
+      },
+      {
+        title: 'Write formulas without looking up names',
+        desc: `Type \${ in a condition or a calculation, and the editor suggests the questions of your form, with their type and label. No more scrolling to find out how a question was spelled.`,
+        image: {
+          src: '/docs/formula-autocomplete.webp',
+          alt: 'The editor suggests household and household_size while a condition is being written',
+          width: 770,
+          height: 400,
+        },
+      },
+      {
+        title: 'Manage languages and answer lists',
+        desc: `Add a language, and each text gets its own column next to the original. Choose question types and answer lists from a menu instead of typing them, and switch language in the preview to check the result.`,
+        image: {
+          src: '/docs/choices.webp',
+          alt: 'The answers of a form in English and French, grouped by list',
+          width: 820,
+          height: 707,
+        },
+      },
+    ],
+    steps: {
+      title: 'How the standalone editor works',
+      list: [
+        'Upload your .xlsx file, or start with a blank form.',
+        'Edit the questions and answers in a table, as in a spreadsheet.',
+        'Fill in the form in the preview to test your conditions.',
+        'Download the .xlsx file and upload it to KoboToolbox, ODK or NexusPortal.',
+      ],
+    },
+    guide: 'New to XLSForm?',
+    guideLink: 'Read the step-by-step guide, with an example file',
+    questionsTitle: 'Good to know',
+    questions: [
+      {
+        question: 'Does it work with my KoboToolbox or ODK forms?',
+        answer: `Yes. Download your form as an XLSForm (.xlsx), open it in the editor, then upload the new file. The standalone editor doesn't connect to your KoboToolbox or ODK account.`,
+      },
+      {
+        question: 'Where does the standalone editor save my forms?',
+        answer: `In your browser, on your computer. They don't follow you to another computer, and clearing your browser data deletes them, so download the forms you want to keep. To check a form or create the Excel file, the editor sends the form to our server, which doesn't store it.`,
+      },
+      {
+        question: 'Can I edit the settings sheet?',
+        answer: `Not yet. The editor shows the survey and choices sheets. It keeps the settings of the file you upload, such as its title and version, and you can change them in Excel.`,
+      },
+    ],
+    versions: {
+      title: 'Two ways to use the editor',
+      desc: `The table, the checks and the preview are the same. What changes is what you can do with the form afterwards.`,
+      standalone: {
+        title: 'Standalone editor',
+        desc: 'A web app that only edits forms. This is the one that the button on this page opens.',
+        list: [
+          'Free and open to everyone, without an account',
+          'Forms saved in your browser, on this computer only',
+          'You download the .xlsx file and use it in KoboToolbox, ODK or NexusPortal',
+        ],
+      },
+      integrated: {
+        title: `Inside ${appName}`,
+        desc: `The same editor, built into the ${appName} platform. Your form leads straight to its answers.`,
+        list: [
+          'Forms saved in your workspace, with their versions',
+          'Deploy the form and collect answers, without moving files',
+          'Combine the answers of several forms and build live dashboards',
+        ],
+        formLink: `Create a form in ${appName}`,
+        koboLink: 'Connect your KoboToolbox forms',
+      },
+    },
+  },
   perMonth: ' / month',
   status: 'Status',
   today: 'Today',
@@ -598,6 +690,148 @@ export const m = {
         ],
       },
     ],
+  },
+  koboDashboards: 'KoboToolbox dashboards',
+  koboDashboards_: {
+    metaTitle: `KoboToolbox dashboards without Power BI | ${appName}`,
+    metaDescription:
+      'Turn your KoboToolbox forms into live dashboards with maps, charts and filters. No export, no Power BI. See a live example without an account.',
+    title: 'KoboToolbox dashboards, without Power BI',
+    subTitle:
+      'Connect your Kobo forms and build a live dashboard in minutes. Your team keeps collecting in KoboToolbox, and there is no file to export.',
+    demoAlt: 'Protection monitoring dashboard with key figures, a map of Ukraine by region and household status',
+    demoCaption: 'A real dashboard with sample data. Click it to try it, no account needed.',
+    steps: {
+      title: 'From Kobo form to dashboard in three steps',
+      list: [
+        {
+          title: 'Connect your Kobo account',
+          desc: 'Paste your API token, choose your forms and import the submissions you already have. New ones then arrive by themselves.',
+          link: 'Connect your Kobo forms',
+          href: '/docs/connect-kobotoolbox',
+        },
+        {
+          title: 'Add your charts',
+          desc: 'Choose a chart and a question, then drag and resize it on the page. There is no formula to write.',
+          link: 'Create a dashboard',
+          href: '/docs/create-a-dashboard',
+        },
+        {
+          title: 'Publish and share a link',
+          desc: 'Your readers open the dashboard in their browser, without an account. The figures stay up to date by themselves.',
+          link: 'Publish and share',
+          href: '/docs/publish-a-dashboard',
+        },
+      ],
+    },
+    features: {
+      title: 'Your readers find their own answers',
+      list: [
+        {
+          title: 'Click to filter',
+          desc: 'A click on a region or a bar filters the whole dashboard. Readers can also change the period.',
+        },
+        {
+          title: 'One dashboard, several languages',
+          desc: 'Readers choose their language. The answers use the translations already in your form, and you translate the titles.',
+        },
+        {
+          title: 'See what changed',
+          desc: 'Show how each figure moved compared with a past period, such as 90 days ago.',
+        },
+        {
+          title: 'Your colors',
+          desc: 'Set the main color, the background and the style of the charts once for the whole dashboard.',
+        },
+      ],
+      link: 'See all the charts and maps',
+      imageAlt: 'The same dashboard after a click on one region of the map: every figure now covers that region only',
+      imageCaption: 'After a click on one region, every figure covers that region only. Sample data.',
+    },
+    comparison: {
+      title: 'Kobo reports, Power BI or NexusPortal?',
+      desc: `Kobo's own reports are enough to check one survey. Power BI goes further for advanced data modeling. NexusPortal is for teams who want a dashboard to share, without a second tool to maintain.`,
+      columns: [appName, 'KoboToolbox reports', 'Power BI'],
+      rows: [
+        {
+          label: 'Setup',
+          values: [
+            'Connect your Kobo account and choose your forms',
+            'Nothing to set up',
+            'Paste an export link for each form in Power BI Desktop, which only runs on Windows',
+          ],
+        },
+        {
+          label: 'What you can build',
+          values: [
+            'A dashboard with key figures, charts, maps, tables and text, in several sections',
+            'A chart and a table for each question, which you can group by another question',
+            'Almost any report, with data modeling and formulas',
+          ],
+        },
+        {
+          label: 'New submissions',
+          values: [
+            'Arrive by themselves',
+            'Already in KoboToolbox',
+            'Arrive at each refresh. With Power BI Pro, you can schedule up to 8 a day',
+          ],
+        },
+        {
+          label: 'Sharing',
+          values: [
+            'A link that opens without an account',
+            'People who can view the submissions of the project, or a PDF',
+            'A public link, if your administrator allows it, or access through Power BI',
+          ],
+        },
+        {
+          label: 'Best for',
+          values: [
+            'Sharing live figures with your team, partners and donors',
+            'Checking the answers of one survey',
+            'Teams with a Power BI specialist',
+          ],
+        },
+      ],
+      sources: 'Checked on 28 December 2026. Sources:',
+      sourceLinks: [
+        {label: 'KoboToolbox reports', href: 'https://support.kobotoolbox.org/creating_custom_reports.html'},
+        {label: 'KoboToolbox with Power BI', href: 'https://support.kobotoolbox.org/connect_excel_powerbi.html'},
+        {
+          label: 'Power BI public links',
+          href: 'https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-publish-to-web',
+        },
+      ],
+      link: 'Read the full comparison of KoboToolbox, ODK and NexusPortal',
+    },
+    faq: [
+      {
+        question: 'Do we have to stop using KoboToolbox?',
+        answer: `<p>No. You keep building your forms and collecting data in KoboToolbox. ${appName} keeps its own copy of the submissions and builds the dashboards from it. See <a href="/docs/kobotoolbox-sync">how synchronization works</a>.</p>`,
+      },
+      {
+        question: 'How fresh are the figures?',
+        answer: `<p>New submissions arrive by themselves. If someone edits or deletes a submission in KoboToolbox, the change arrives at the next sync, which runs every night. You can also click <b>Sync</b> at any time.</p>`,
+      },
+      {
+        question: 'Can one dashboard combine several Kobo forms?',
+        answer: `<p>Yes. You first bring the forms together in a <a href="/docs/unified-database">unified database</a>, then build the dashboard from it. This works even if the forms use different names and choices, but it takes more preparation than a dashboard on one form.</p>`,
+      },
+      {
+        question: 'Who can see a published dashboard?',
+        answer: `<p>Anyone who has its link. Publish only figures that can be seen outside your team, and <a href="/docs/publish-a-dashboard#before-you-share-it-widely">look for small numbers</a> that could identify someone. Before you publish, only the members of your workspace can see the dashboard.</p>`,
+      },
+      {
+        question: 'Is it free?',
+        answer: `<p>Yes, up to 500 new submissions per month, with unlimited dashboards. The Kobo submissions you import when you connect a form don't count. See the <a href="/pricing">pricing page</a> for larger volumes.</p>`,
+      },
+    ],
+    cta: {
+      title: 'Try it with one of your Kobo forms',
+      desc: 'Start for free, or show us your current report and we will look at it together.',
+    },
+    trademarks: `${appName} is not affiliated with KoboToolbox or Microsoft.`,
   },
   pricing: 'Pricing',
   pricing_: {

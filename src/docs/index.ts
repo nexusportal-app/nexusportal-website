@@ -11,7 +11,15 @@ export const docsSections: {title: string; description: string; pages: string[]}
   {
     title: 'Forms',
     description: 'Build forms, translate them and collect data.',
-    pages: ['create-a-form', 'form-editor', 'translate-a-form', 'form-versions', 'collect-data', 'offline-collection'],
+    pages: [
+      'create-an-xlsform',
+      'create-a-form',
+      'form-editor',
+      'translate-a-form',
+      'form-versions',
+      'collect-data',
+      'offline-collection',
+    ],
   },
   {
     title: 'KoboToolbox',

@@ -65,6 +65,11 @@ export const Footer = () => {
           <Link href="/pricing">{m.pricing}</Link>
         </Column>
         <Column>
+          <Link href="/xlsform-editor">{m.xlsFormEditor}</Link>
+          <Separator />
+          <Link href="/kobotoolbox-dashboards">{m.koboDashboards}</Link>
+        </Column>
+        <Column>
           <Link href="/legal">{m.legalNotice}</Link>
           <Separator />
           <Link href="/privacy">{m.privacyPolicy}</Link>

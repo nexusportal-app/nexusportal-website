@@ -46,7 +46,7 @@ ODK stands out when you visit the same household, patient or water point several
 
 KoboToolbox can also link forms, with [dynamic data attachments](https://github.com/kobotoolbox/docs/blob/master/source/dynamic_data_attachment.md). One form reads answers from another, but it needs a connection to refresh them and can't read directly from repeat groups.
 
-NexusPortal lets you build forms and collect data too. Its [XLSForm editor](https://xlsform.nexusportal.app) shows errors as you type, instead of after an upload.
+NexusPortal lets you build forms and collect data too. Its [XLSForm editor](/xlsform-editor) shows errors as you type, instead of after an upload.
 
 ## Managing data after collection
 

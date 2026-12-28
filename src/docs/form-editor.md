@@ -8,7 +8,9 @@ The form editor looks like a spreadsheet, but it knows the XLSForm standard. It 
 
 ![The form editor, with the preview of the form on the right](/docs/form-editor.webp)
 
-Open it from the **Form** tab of your form. The same editor is also free to use without an account at [xlsform.nexusportal.app](https://xlsform.nexusportal.app), where your files stay in your browser.
+Open it from the **Form** tab of your form. This page describes the editor inside NexusPortal, where your form is saved in your workspace and can be deployed to collect answers.
+
+The same editor also exists as a [free standalone web app](/xlsform-editor), without an account. It only edits forms: they are saved in your browser, and you download them as `.xlsx` files.
 
 ## Add and edit rows
 

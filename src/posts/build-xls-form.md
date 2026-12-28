@@ -6,6 +6,7 @@ tags:
   - XLSForm
 author: Alexandre Annic -- Software Engineer
 hidden: true
+movedTo: /docs/create-an-xlsform
 ---
 
 XLSForm is a standard to define surveys using a Excep spreadsheet.

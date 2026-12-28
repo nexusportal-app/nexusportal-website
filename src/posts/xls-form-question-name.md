@@ -10,7 +10,7 @@ author: Alexandre Annic -- Software Engineer
 
 In an XLSForm, the `name` column represents the **technical identifier** of a question or a choice. It should be unique, although this is not always strictly required in apps.
 
-If you are new to XLSForms, you can [see the ODK guide](https://docs.getodk.org/xlsform) for an overview of its structure, 
+If you are new to XLSForms, you can [read our XLSForm guide](/docs/create-an-xlsform) for an overview of its structure, 
 but here is a minimal example of a XLSForm for a household survey as an illustration.  
 
 | type | name | label | repeat_count |
