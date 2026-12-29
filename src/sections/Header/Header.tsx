@@ -1,13 +1,27 @@
 'use client'
 
 import Image from 'next/image'
-import {Badge, Box, Button, ButtonProps, Chip, IconButton, Menu, MenuItem} from '@mui/material'
-import {m, Message} from '@/core/i18n'
+import {
+  Badge,
+  Box,
+  Button,
+  ButtonProps,
+  Chip,
+  Divider,
+  IconButton,
+  ListSubheader,
+  Menu,
+  MenuItem,
+  MenuItemProps,
+} from '@mui/material'
+import {m} from '@/core/i18n'
 import Link from 'next/link'
 import {BoxProps} from '@mui/material/Box'
 import {BtnSignUp} from '@/shared/BtnSignUp'
 import {BtnExplore} from '@/shared/BtnExplore'
 import MenuIcon from '@mui/icons-material/Menu'
+import ExpandMore from '@mui/icons-material/ExpandMore'
+import OpenInNew from '@mui/icons-material/OpenInNew'
 import {sectionWidth} from '@/shared/Section'
 import {MouseEvent, useState} from 'react'
 import {appConf} from '@/core/conf'
@@ -60,13 +74,34 @@ export const headerGradiant = `
   )
 `
 
-const headerLinks = [
-  {href: appConf.xlsFormEditorUrl, message: (m: Message) => m.xlsFormEditor, openInNew: true},
-  {href: '/docs', message: (m: Message) => m.docs, isNew: true},
-  {href: '/blog', message: (m: Message) => m.blog},
-  {href: '/contact', message: (m: Message) => m.contact},
-  {href: '/pricing', message: (m: Message) => m.pricing},
+type HeaderLink = {
+  href: string
+  label: string
+  openInNew?: boolean
+  isNew?: boolean
+}
+
+const featureLinks: HeaderLink[] = [
+  {href: '/xlsform-editor', label: m.xlsFormEditor},
+  {href: '/xlsform-repeat-groups', label: m.repeatGroups},
+  {href: '/power-bi-alternative-for-kobotoolbox', label: m.powerBiAlternative},
+  {href: appConf.xlsFormEditorUrl, label: m.xlsFormEditor_.versions.standalone.title, openInNew: true},
 ]
+
+const headerLinks: HeaderLink[] = [
+  {href: '/docs', label: m.docs, isNew: true},
+  {href: '/blog', label: m.blog},
+  {href: '/contact', label: m.contact},
+  {href: '/pricing', label: m.pricing},
+]
+
+const menuPaperSx = {
+  background: headerGradiant,
+  backdropFilter: 'blur(10px)',
+  border: '1px solid rgba(255,255,255, 0.1)',
+  color: 'white',
+  minWidth: 200,
+}
 
 export const Header = () => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
@@ -127,10 +162,11 @@ export const Header = () => {
         >
           {/* Desktop Navigation */}
           <Box sx={{display: {xs: 'none', sm: 'none', md: 'contents'}}}>
+            <FeaturesMenu />
             {headerLinks.map(link => (
               <Badge key={link.href} badgeContent={link.isNew ? 'NEW!' : undefined} color="warning">
                 <HeadLink href={link.href} target={link.openInNew ? '_blank' : undefined}>
-                  {link.message(m)}
+                  {link.label}
                 </HeadLink>
               </Badge>
             ))}
@@ -154,28 +190,20 @@ export const Header = () => {
               anchorEl={anchorEl}
               open={open}
               onClose={handleMenuClose}
-              slotProps={{
-                paper: {
-                  sx: {
-                    background: headerGradiant,
-                    backdropFilter: 'blur(10px)',
-                    border: '1px solid rgba(255,255,255, 0.1)',
-                    color: 'white',
-                    minWidth: 200,
-                  },
-                },
-              }}
+              slotProps={{paper: {sx: menuPaperSx}}}
             >
+              <ListSubheader
+                role="presentation"
+                sx={{background: 'none', color: 'inherit', opacity: 0.7, position: 'static', lineHeight: 2.5}}
+              >
+                {m.header_.features}
+              </ListSubheader>
+              {featureLinks.map(link => (
+                <MenuLink key={link.href} link={link} onClick={handleMenuClose} />
+              ))}
+              <Divider sx={{borderColor: 'rgba(255,255,255, 0.15)'}} />
               {headerLinks.map(link => (
-                <Link
-                  key={link.href} target={link.openInNew ? '_blank' : undefined}
-                  href={link.href}
-                  style={{textDecoration: 'none', color: 'inherit'}}
-                >
-                  <MenuItem onClick={handleMenuClose} sx={{fontWeight: 500}}>
-                    {link.message(m)} {link.isNew ? <Chip size="small" label="New!" color="warning" sx={{ml: .5}} /> : null}
-                  </MenuItem>
-                </Link>
+                <MenuLink key={link.href} link={link} onClick={handleMenuClose} />
               ))}
               <Box sx={{px: 1, py: 0.5}}>
                 <BtnSignUp size="small" sx={{color: 'white', width: '100%'}} onClick={handleMenuClose} />
@@ -188,6 +216,57 @@ export const Header = () => {
         </Box>
       </Box>
     </>
+  )
+}
+
+function FeaturesMenu() {
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+  const open = Boolean(anchorEl)
+  const close = () => setAnchorEl(null)
+
+  return (
+    <>
+      <Button
+        id="features-button"
+        variant="text"
+        endIcon={<ExpandMore sx={{transition: 'transform 200ms', transform: open ? 'rotate(180deg)' : undefined}} />}
+        onClick={e => setAnchorEl(e.currentTarget)}
+        aria-controls={open ? 'features-menu' : undefined}
+        aria-haspopup="true"
+        aria-expanded={open ? 'true' : undefined}
+        sx={{color: 'inherit', borderRadius: 10, fontWeight: 600, '& .MuiButton-endIcon': {ml: 0.125}}}
+      >
+        {m.header_.features}
+      </Button>
+      <Menu
+        id="features-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={close}
+        disableScrollLock
+        slotProps={{paper: {sx: {...menuPaperSx, mt: 0.5}}, list: {'aria-labelledby': 'features-button'}}}
+      >
+        {featureLinks.map(link => (
+          <MenuLink key={link.href} link={link} onClick={close} />
+        ))}
+      </Menu>
+    </>
+  )
+}
+
+function MenuLink({link, ...props}: Pick<MenuItemProps<'a'>, 'onClick' | 'autoFocus' | 'tabIndex'> & {link: HeaderLink}) {
+  return (
+    <MenuItem
+      {...props}
+      component={Link}
+      href={link.href}
+      target={link.openInNew ? '_blank' : undefined}
+      sx={{fontWeight: 500}}
+    >
+      {link.label}
+      {link.isNew && <Chip size="small" label="New!" color="warning" sx={{ml: 0.5}} />}
+      {link.openInNew && <OpenInNew fontSize="inherit" sx={{ml: 0.5, opacity: 0.7}} />}
+    </MenuItem>
   )
 }
 

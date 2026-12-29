@@ -44,6 +44,9 @@ export const m = {
   legalNotice: 'Legal Notice',
   privacyPolicy: 'Privacy Policy',
   termOfService: 'Terms of Service',
+  header_: {
+    features: 'Features',
+  },
   footer_: {
     product: 'Product',
     help: 'Help',
