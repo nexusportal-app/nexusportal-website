@@ -15,12 +15,13 @@ import {BtnSignUp} from '@/shared/BtnSignUp'
 import {DarkBackground} from '@/shared/DarkBackground'
 import {Section} from '@/shared/Section'
 import {SectionTitle} from '@/shared/SectionTitle'
+import {FilledForm} from './FilledForm'
+import {tint} from './tint'
 
 const t = m.repeatGroups_
 const url = `${appConf.websiteUrl}/xlsform-repeat-groups`
 const cover = '/docs/repeat.webp'
 const images = [`${appConf.websiteUrl}${cover}`]
-const tint = 'color-mix(in srgb, var(--main-palette-primary-main) 9%, transparent)'
 
 export const metadata: Metadata = {
   title: t.metaTitle,
@@ -94,7 +95,26 @@ export default function RepeatGroupsPage() {
           </Section>
         </DarkBackground>
 
+        <Section sx={{pb: 0}}>
+          <Intro {...t.form} />
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: {xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) minmax(0, 1fr)'},
+              gap: {xs: 2, md: 3},
+            }}
+          >
+            <FormPanel {...t.form.xlsForm}>
+              <DataTable {...t.form.xlsForm.table} label={t.form.xlsForm.caption} />
+            </FormPanel>
+            <FormPanel {...t.form.filled}>
+              <FilledForm />
+            </FormPanel>
+          </Box>
+        </Section>
+
         <Section sx={{display: 'grid', gap: {xs: 4, md: 6}}}>
+          <Intro {...t.transition} />
           <View {...ownTable}>
             <Box sx={{display: 'flex', gap: 0.5, mb: 0.75, fontSize: '.9rem', fontWeight: 700}}>
               {ownTable.tabs.map((tab, i) => (
@@ -155,9 +175,7 @@ export default function RepeatGroupsPage() {
                 <Box component="h3" sx={{m: 0, mb: 0.25, fontSize: '1.2rem', fontWeight: 700}}>
                   {_.title}
                 </Box>
-                <Box component="p" sx={{m: 0}}>
-                  {_.desc}
-                </Box>
+                <Box component="p" sx={{m: 0}} dangerouslySetInnerHTML={{__html: _.desc}} />
               </Box>
             ))}
           </Box>
@@ -167,13 +185,7 @@ export default function RepeatGroupsPage() {
         </Section>
 
         <Section sx={{pt: 0}}>
-          <SectionTitle sx={{mb: 1}}>{t.comparison.title}</SectionTitle>
-          <Box
-            component="p"
-            sx={{maxWidth: 760, mx: 'auto', mt: 0, mb: 2, fontSize: '1.1rem', textAlign: 'center', textWrap: 'balance'}}
-          >
-            {t.comparison.desc}
-          </Box>
+          <Intro {...t.comparison} />
           <ComparisonTable />
         </Section>
 
@@ -195,6 +207,19 @@ export default function RepeatGroupsPage() {
   )
 }
 
+function Intro({title, desc}: {title: string; desc: string}) {
+  return (
+    <Box sx={{mb: 2, textAlign: 'center'}}>
+      <SectionTitle sx={{mt: 0, mb: 1}}>{title}</SectionTitle>
+      <Box
+        component="p"
+        sx={{maxWidth: 760, mx: 'auto', my: 0, fontSize: '1.1rem', textWrap: 'balance'}}
+        dangerouslySetInnerHTML={{__html: desc}}
+      />
+    </Box>
+  )
+}
+
 function View({title, desc, caption, children}: {title: string; desc: string; caption: string; children: ReactNode}) {
   return (
     <Box
@@ -212,9 +237,7 @@ function View({title, desc, caption, children}: {title: string; desc: string; ca
         >
           {title}
         </Box>
-        <Box component="p" sx={{m: 0, fontSize: '1.1rem'}}>
-          {desc}
-        </Box>
+        <Box component="p" sx={{m: 0, fontSize: '1.1rem'}} dangerouslySetInnerHTML={{__html: desc}} />
       </Box>
       <Box component="figure" sx={{m: 0}}>
         {children}
@@ -226,22 +249,45 @@ function View({title, desc, caption, children}: {title: string; desc: string; ca
   )
 }
 
-/** `repeatFrom` and `repeatTo` tint the columns of the repeat group, as in the app. */
+function FormPanel({title, caption, children}: {title: string; caption: string; children: ReactNode}) {
+  return (
+    <Box component="figure" sx={{m: 0}}>
+      <Box component="h3" sx={{m: 0, mb: 0.75, fontSize: '1.2rem', fontWeight: 700}}>
+        {title}
+      </Box>
+      {children}
+      <Box component="figcaption" sx={{mt: 0.75, color: 'text.secondary'}}>
+        {caption}
+      </Box>
+    </Box>
+  )
+}
+
+/** Tints the repeat group as in the app: its columns in the data, its rows in the XLSForm. */
 function DataTable({
   label,
   head,
   body,
   repeatFrom,
   repeatTo,
+  repeatFromRow,
+  repeatToRow,
   matches,
 }: {
   label: string
   head: string[]
   body: string[][]
-  repeatFrom: number
-  repeatTo: number
+  repeatFrom?: number
+  repeatTo?: number
+  repeatFromRow?: number
+  repeatToRow?: number
   matches?: number[]
 }) {
+  const isIn = (i: number, from?: number, to?: number) => from !== undefined && to !== undefined && i >= from && i <= to
+  const rowStyle = (i: number) => {
+    if (isIn(i, repeatFromRow, repeatToRow)) return {backgroundColor: tint}
+    if (matches) return matches.includes(i) ? {backgroundColor: tint, fontWeight: 700} : {opacity: 0.45}
+  }
   return (
     <Box
       tabIndex={0}
@@ -268,7 +314,7 @@ function DataTable({
                 key={_}
                 component="th"
                 scope="col"
-                sx={{backgroundColor: i >= repeatFrom && i <= repeatTo ? tint : undefined}}
+                sx={{backgroundColor: isIn(i, repeatFrom, repeatTo) ? tint : undefined}}
               >
                 {_}
               </Box>
@@ -277,11 +323,7 @@ function DataTable({
         </thead>
         <tbody>
           {body.map((row, i) => (
-            <Box
-              key={row[0]}
-              component="tr"
-              sx={matches && (matches.includes(i) ? {backgroundColor: tint, fontWeight: 700} : {opacity: 0.45})}
-            >
+            <Box key={row[0]} component="tr" sx={rowStyle(i)}>
               {row.map((cell, j) => (
                 <td key={head[j]}>{cell}</td>
               ))}

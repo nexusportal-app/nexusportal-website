@@ -711,10 +711,52 @@ export const m = {
       'See everything inside a begin_repeat as rows, as columns or in its own table. Count people, not just households, with no export and no formula.',
     coverAlt: 'The menu of the data table, with household members shown as new rows',
     coverCaption: 'One menu in the data table changes how the household members are shown.',
+    form: {
+      title: 'What a begin_repeat looks like',
+      desc: 'A household survey asks the same questions about each person. In your XLSForm, <b>you write them once</b>, between begin_repeat and end_repeat. In the form, <b>they come back for every member of the household</b>.',
+      xlsForm: {
+        title: 'You write the questions once',
+        caption: 'The survey sheet of the XLSForm.',
+        table: {
+          head: ['type', 'name', 'label'],
+          repeatFromRow: 1,
+          repeatToRow: 5,
+          body: [
+            ['select_one status', 'status', 'Status'],
+            ['begin_repeat', 'member', 'Household members'],
+            ['integer', 'age', 'Age'],
+            ['select_one gender', 'gender', 'Gender'],
+            ['select_one yes_no', 'disability', 'Disability'],
+            ['end_repeat', '', ''],
+          ],
+        },
+      },
+      filled: {
+        title: 'You answer them for each person',
+        caption: 'One household, three people. Find it in the tables below as 1fa534a644.',
+        household: {label: 'Status', value: 'IDP', options: ['IDP', 'Resident']},
+        group: 'Household members',
+        add: 'Add a household member',
+        questions: [
+          {label: 'Age'},
+          {label: 'Gender', options: ['Female', 'Male']},
+          {label: 'Disability', options: ['Yes', 'No']},
+        ],
+        members: [
+          ['36', 'Female', 'No'],
+          ['71', 'Female', 'Yes'],
+          ['12', 'Male', 'No'],
+        ],
+      },
+    },
+    transition: {
+      title: 'Your data goes from 2D to 3D',
+      desc: 'Without a repeat, your data is flat: <b>one row per household, one column per question</b>. With a repeat, <b>each row holds a table of its own</b>, with all the people of the household. This is what often makes repeat groups complicated to deal with. NexusPortal gives you <b>three ways to bring them back to a simple table</b>.',
+    },
     views: {
       ownTable: {
         title: 'Its own table, one click away',
-        desc: 'Each repeat group has its own tab, next to the data of the form. Open it and you get one row per person, ready to filter, sort and export.',
+        desc: 'Each repeat group has its own tab, next to the data of the form. Open it and you get <b>one row per person, ready to filter, sort and export</b>.',
         caption: 'The Household members tab: one row per person.',
         tabs: ['Data', 'Household members'],
         table: {
@@ -732,7 +774,7 @@ export const m = {
       },
       rows: {
         title: 'How many elderly IDP women have a disability?',
-        desc: 'Displacement status belongs to the household. Age, gender and disability belong to the person. Choose New rows, and each person gets a row in the main table with the answers of their household. Filter on both at once and you have your number.',
+        desc: 'Displacement status belongs to the household. Age, gender and disability belong to the person. Choose New rows, and <b>each person gets a row in the main table with the answers of their household</b>. <b>Filter on both at once</b> and you have your number.',
         caption: 'Four filters, and the answer: 2 women.',
         filters: ['Status: IDP', 'Gender: Female', 'Age: 60+', 'Disability: Yes'],
         table: {
@@ -753,7 +795,7 @@ export const m = {
       },
       columns: {
         title: 'The whole household on one line',
-        desc: 'Choose New columns to keep one row per household, with its members side by side. You read a whole family at a glance.',
+        desc: 'Choose New columns to keep <b>one row per household, with its members side by side</b>. You read a whole family at a glance.',
         caption: 'One row per household, one set of columns per person.',
         table: {
           head: ['ID', 'Status', '[0] Age', '[0] Gender', '[1] Age', '[1] Gender', '[2] Age', '[2] Gender'],
@@ -772,26 +814,26 @@ export const m = {
       list: [
         {
           title: 'From a household to its members',
-          desc: 'The main table shows how many people each household has. Click the number to open them in their own table.',
+          desc: 'The main table shows how many people each household has. <b>Click the number</b> to open them in their own table.',
         },
         {
           title: 'Repeats inside repeats',
-          desc: 'A group inside another group, such as the illnesses of each person, has its own tab and its own table too.',
+          desc: 'A group inside another group, such as the illnesses of each person, has <b>its own tab and its own table</b> too.',
         },
         {
           title: 'Dashboards that count people',
-          desc: 'Pick a question from a repeat group, and the chart counts people instead of households.',
+          desc: 'Pick a question from a repeat group, and <b>the chart counts people instead of households</b>.',
         },
         {
           title: 'Excel files already organized',
-          desc: 'Export the form, and each repeat group comes on its own sheet, with the ID of the submission on every row.',
+          desc: 'Export the form, and <b>each repeat group comes on its own sheet</b>, with the ID of the submission on every row.',
         },
       ],
       link: 'Read the repeat groups guide',
     },
     comparison: {
       title: 'What other tools do with begin_repeat',
-      desc: 'KoboToolbox and ODK give you the people in a separate sheet or file. Linking them back to their household is up to you, in Excel, Power BI or R.',
+      desc: 'KoboToolbox and ODK give you the people in <b>a separate sheet or file</b>. <b>Linking them back to their household is up to you</b>, in Excel, Power BI or R.',
       columns: [appName, 'KoboToolbox', 'ODK Central'],
       iconLabels: {yes: 'Included', work: 'Possible, with extra work', no: 'Not available'},
       rows: [
