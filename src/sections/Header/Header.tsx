@@ -22,8 +22,11 @@ import {BtnExplore} from '@/shared/BtnExplore'
 import MenuIcon from '@mui/icons-material/Menu'
 import ExpandMore from '@mui/icons-material/ExpandMore'
 import OpenInNew from '@mui/icons-material/OpenInNew'
+import DashboardIcon from '@mui/icons-material/BarChart'
+import EditNoteIcon from '@mui/icons-material/EditNote'
+import RepeatIcon from '@mui/icons-material/Repeat'
 import {sectionWidth} from '@/shared/Section'
-import {MouseEvent, useState} from 'react'
+import {MouseEvent, ReactNode, useState} from 'react'
 import {appConf} from '@/core/conf'
 
 const headerLayout: BoxProps['sx'] = {
@@ -81,12 +84,42 @@ type HeaderLink = {
   isNew?: boolean
 }
 
-const featureLinks: HeaderLink[] = [
-  {href: '/xlsform-editor', label: m.xlsFormEditor},
-  {href: '/xlsform-repeat-groups', label: m.repeatGroups},
-  {href: '/power-bi-alternative-for-kobotoolbox', label: m.powerBiAlternative},
-  {href: appConf.xlsFormEditorUrl, label: m.xlsFormEditor_.versions.standalone.title, openInNew: true},
+type FeatureLink = HeaderLink & {
+  desc: string
+  icon: ReactNode
+  iconBackground: string
+}
+
+const featureLinks: FeatureLink[] = [
+  {
+    href: '/xlsform-editor',
+    label: m.xlsFormEditor,
+    desc: m.xlsFormEditor_.subTitle,
+    icon: <EditNoteIcon />,
+    iconBackground: 'linear-gradient(140deg, #3b8bff, #1b4fc4)',
+  },
+  {
+    href: '/xlsform-repeat-groups',
+    label: m.repeatGroups,
+    desc: m.header_.repeatGroupsDesc,
+    icon: <RepeatIcon />,
+    iconBackground: 'linear-gradient(140deg, #18b3b8, #066a7d)',
+  },
+  {
+    href: '/power-bi-alternative-for-kobotoolbox',
+    label: m.powerBiAlternative,
+    desc: m.powerBiAlternative_.title,
+    icon: <DashboardIcon />,
+    iconBackground: 'linear-gradient(140deg, #8a63e8, #4c2fa6)',
+  },
 ]
+
+const standaloneEditorLink: HeaderLink & {desc: string} = {
+  href: appConf.xlsFormEditorUrl,
+  label: m.xlsFormEditor_.versions.standalone.title,
+  desc: m.xlsFormEditor_.versions.standalone.list[0],
+  openInNew: true,
+}
 
 const headerLinks: HeaderLink[] = [
   {href: '/docs', label: m.docs, isNew: true},
@@ -96,11 +129,24 @@ const headerLinks: HeaderLink[] = [
 ]
 
 const menuPaperSx = {
-  background: headerGradiant,
-  backdropFilter: 'blur(10px)',
-  border: '1px solid rgba(255,255,255, 0.1)',
+  background: 'linear-gradient(165deg, #142a55 0%, #0a1730 60%, #081226 100%)',
+  border: '1px solid rgba(255,255,255, 0.12)',
+  boxShadow: '0 24px 60px rgba(0,0,0, 0.45), inset 0 1px 0 rgba(255,255,255, 0.08)',
+  borderRadius: '20px',
   color: 'white',
-  minWidth: 200,
+  minWidth: 240,
+}
+
+const menuDividerSx = {borderColor: 'rgba(255,255,255, 0.1)'}
+
+const menuItemSx = {
+  mx: 0.5,
+  px: 0.75,
+  borderRadius: '12px',
+  fontWeight: 500,
+  whiteSpace: 'normal',
+  transition: 'background 150ms ease',
+  '&:hover, &.Mui-focusVisible': {background: 'rgba(255,255,255, 0.09)'},
 }
 
 export const Header = () => {
@@ -194,14 +240,15 @@ export const Header = () => {
             >
               <ListSubheader
                 role="presentation"
-                sx={{background: 'none', color: 'inherit', opacity: 0.7, position: 'static', lineHeight: 2.5}}
+                sx={{background: 'none', color: 'inherit', opacity: 0.6, position: 'static', lineHeight: 2.5, px: 1.25}}
               >
                 {m.header_.features}
               </ListSubheader>
               {featureLinks.map(link => (
-                <MenuLink key={link.href} link={link} onClick={handleMenuClose} />
+                <FeatureMenuLink key={link.href} link={link} compact onClick={handleMenuClose} />
               ))}
-              <Divider sx={{borderColor: 'rgba(255,255,255, 0.15)'}} />
+              <MenuLink link={standaloneEditorLink} onClick={handleMenuClose} />
+              <Divider sx={menuDividerSx} />
               {headerLinks.map(link => (
                 <MenuLink key={link.href} link={link} onClick={handleMenuClose} />
               ))}
@@ -244,24 +291,98 @@ function FeaturesMenu() {
         open={open}
         onClose={close}
         disableScrollLock
-        slotProps={{paper: {sx: {...menuPaperSx, mt: 0.5}}, list: {'aria-labelledby': 'features-button'}}}
+        anchorOrigin={{vertical: 'bottom', horizontal: 'center'}}
+        transformOrigin={{vertical: 'top', horizontal: 'center'}}
+        slotProps={{
+          paper: {sx: {...menuPaperSx, mt: 1.25, width: 420}},
+          list: {'aria-labelledby': 'features-button', sx: {pb: 0}},
+        }}
       >
         {featureLinks.map(link => (
-          <MenuLink key={link.href} link={link} onClick={close} />
+          <FeatureMenuLink key={link.href} link={link} onClick={close} />
         ))}
+        <MenuItem
+          component={Link}
+          href={standaloneEditorLink.href}
+          target="_blank"
+          onClick={close}
+          sx={{
+            mt: 0.5,
+            px: 1.25,
+            py: 0.875,
+            gap: 0.75,
+            whiteSpace: 'normal',
+            borderTop: '1px solid rgba(255,255,255, 0.1)',
+            background: 'rgba(255,255,255, 0.04)',
+            '&:hover, &.Mui-focusVisible': {background: 'rgba(255,255,255, 0.1)'},
+          }}
+        >
+          <Box sx={{flex: 1}}>
+            <MenuLinkText label={standaloneEditorLink.label} desc={standaloneEditorLink.desc} />
+          </Box>
+          <OpenInNew fontSize="small" sx={{opacity: 0.6}} />
+        </MenuItem>
       </Menu>
     </>
   )
 }
 
-function MenuLink({link, ...props}: Pick<MenuItemProps<'a'>, 'onClick' | 'autoFocus' | 'tabIndex'> & {link: HeaderLink}) {
+type MenuLinkProps = Pick<MenuItemProps<'a'>, 'onClick' | 'autoFocus' | 'tabIndex'>
+
+function MenuLinkText({label, desc}: {label: string; desc: string}) {
+  return (
+    <>
+      <Box sx={{fontWeight: 700, fontSize: '0.95rem', lineHeight: 1.4}}>{label}</Box>
+      <Box sx={{fontSize: '0.85rem', lineHeight: 1.4, color: 'rgba(255,255,255, 0.65)'}}>{desc}</Box>
+    </>
+  )
+}
+
+function FeatureMenuLink({link, compact, ...props}: MenuLinkProps & {link: FeatureLink; compact?: boolean}) {
+  const iconSize = compact ? 30 : 42
+  return (
+    <MenuItem
+      {...props}
+      component={Link}
+      href={link.href}
+      sx={{...menuItemSx, gap: compact ? 0.75 : 0.875, py: compact ? 0.375 : 0.625}}
+    >
+      <Box
+        aria-hidden
+        sx={{
+          flexShrink: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: iconSize,
+          height: iconSize,
+          borderRadius: compact ? '9px' : '12px',
+          background: link.iconBackground,
+          boxShadow: 'inset 0 1px 0 rgba(255,255,255, 0.25)',
+          '& svg': {fontSize: compact ? 18 : 24},
+        }}
+      >
+        {link.icon}
+      </Box>
+      {compact ? (
+        link.label
+      ) : (
+        <Box>
+          <MenuLinkText label={link.label} desc={link.desc} />
+        </Box>
+      )}
+    </MenuItem>
+  )
+}
+
+function MenuLink({link, ...props}: MenuLinkProps & {link: HeaderLink}) {
   return (
     <MenuItem
       {...props}
       component={Link}
       href={link.href}
       target={link.openInNew ? '_blank' : undefined}
-      sx={{fontWeight: 500}}
+      sx={menuItemSx}
     >
       {link.label}
       {link.isNew && <Chip size="small" label="New!" color="warning" sx={{ml: 0.5}} />}

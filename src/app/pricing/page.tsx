@@ -360,7 +360,7 @@ function Header({planId, plan, index}: {planId: PlanId; plan: Plan; index: numbe
 function FeatureValueCell({value}: {value: FeatureValue}) {
   switch (value.type) {
     case 'boolean':
-      return value.value ? <Check sx={{fontSize: 18}} color="success" /> : <DoNotDisturb sx={{fontSize: 18}} color="disabled" />
+      return value.value ? <Check sx={{fontSize: 18}} color="success" /> : <DoNotDisturb sx={{fontSize: 18}} color="warning" />
 
     case 'limit':
       return (

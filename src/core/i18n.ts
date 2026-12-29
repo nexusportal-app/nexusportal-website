@@ -46,6 +46,7 @@ export const m = {
   termOfService: 'Terms of Service',
   header_: {
     features: 'Features',
+    repeatGroupsDesc: 'See everything inside a begin_repeat as rows, as columns or in its own table.',
   },
   footer_: {
     product: 'Product',
