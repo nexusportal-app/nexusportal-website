@@ -696,6 +696,155 @@ export const m = {
       },
     ],
   },
+  repeatGroups: 'Repeat groups',
+  repeatGroups_: {
+    metaTitle: `Analyze XLSForm repeat groups (begin_repeat) | ${appName}`,
+    metaDescription:
+      'See begin_repeat data as rows, as columns or in its own table. Filter household members by age, gender or disability, with no export and no formula.',
+    title: 'Repeat groups you can finally analyze',
+    subTitle:
+      'See everything inside a begin_repeat as rows, as columns or in its own table. Count people, not just households, with no export and no formula.',
+    coverAlt: 'The menu of the data table, with household members shown as new rows',
+    coverCaption: 'One menu in the data table changes how the household members are shown.',
+    views: {
+      ownTable: {
+        title: 'Its own table, one click away',
+        desc: 'Each repeat group has its own tab, next to the data of the form. Open it and you get one row per person, ready to filter, sort and export.',
+        caption: 'The Household members tab: one row per person.',
+        tabs: ['Data', 'Household members'],
+        table: {
+          head: ['ID', 'Age', 'Gender', 'Disability'],
+          repeatFrom: 1,
+          repeatTo: 3,
+          body: [
+            ['1fa534a644#1', '36', 'Female', 'No'],
+            ['1fa534a644#2', '71', 'Female', 'Yes'],
+            ['1fa534a644#3', '12', 'Male', 'No'],
+            ['6fa5b10431#1', '41', 'Male', 'No'],
+            ['6fa5b10431#2', '64', 'Female', 'Yes'],
+          ],
+        },
+      },
+      rows: {
+        title: 'How many elderly IDP women have a disability?',
+        desc: 'Displacement status belongs to the household. Age, gender and disability belong to the person. Choose New rows, and each person gets a row in the main table with the answers of their household. Filter on both at once and you have your number.',
+        caption: 'Four filters, and the answer: 2 women.',
+        filters: ['Status: IDP', 'Gender: Female', 'Age: 60+', 'Disability: Yes'],
+        table: {
+          head: ['ID', 'Status', 'Age', 'Gender', 'Disability'],
+          repeatFrom: 2,
+          repeatTo: 4,
+          matches: [1, 6],
+          body: [
+            ['1fa534a644#1', 'IDP', '36', 'Female', 'No'],
+            ['1fa534a644#2', 'IDP', '71', 'Female', 'Yes'],
+            ['1fa534a644#3', 'IDP', '12', 'Male', 'No'],
+            ['6fa5b10431#1', 'Resident', '41', 'Male', 'No'],
+            ['6fa5b10431#2', 'Resident', '64', 'Female', 'Yes'],
+            ['347cba0e6f#1', 'IDP', '29', 'Female', 'No'],
+            ['347cba0e6f#2', 'IDP', '68', 'Female', 'Yes'],
+          ],
+        },
+      },
+      columns: {
+        title: 'The whole household on one line',
+        desc: 'Choose New columns to keep one row per household, with its members side by side. You read a whole family at a glance.',
+        caption: 'One row per household, one set of columns per person.',
+        table: {
+          head: ['ID', 'Status', '[0] Age', '[0] Gender', '[1] Age', '[1] Gender', '[2] Age', '[2] Gender'],
+          repeatFrom: 2,
+          repeatTo: 7,
+          body: [
+            ['1fa534a644', 'IDP', '36', 'Female', '71', 'Female', '12', 'Male'],
+            ['6fa5b10431', 'Resident', '41', 'Male', '64', 'Female', '', ''],
+            ['347cba0e6f', 'IDP', '29', 'Female', '68', 'Female', '', ''],
+          ],
+        },
+      },
+    },
+    more: {
+      title: 'Everywhere you use your data',
+      list: [
+        {
+          title: 'From a household to its members',
+          desc: 'The main table shows how many people each household has. Click the number to open them in their own table.',
+        },
+        {
+          title: 'Repeats inside repeats',
+          desc: 'A group inside another group, such as the illnesses of each person, has its own tab and its own table too.',
+        },
+        {
+          title: 'Dashboards that count people',
+          desc: 'Pick a question from a repeat group, and the chart counts people instead of households.',
+        },
+        {
+          title: 'Excel files already organized',
+          desc: 'Export the form, and each repeat group comes on its own sheet, with the ID of the submission on every row.',
+        },
+      ],
+      link: 'Read the repeat groups guide',
+    },
+    comparison: {
+      title: 'What other tools do with begin_repeat',
+      desc: 'KoboToolbox and ODK give you the people in a separate sheet or file. Linking them back to their household is up to you, in Excel, Power BI or R.',
+      columns: [appName, 'KoboToolbox', 'ODK Central'],
+      iconLabels: {yes: 'Included', work: 'Possible, with extra work', no: 'Not available'},
+      rows: [
+        {
+          label: 'Own table for each group',
+          cells: [
+            {icon: 'yes', verdict: 'One click', detail: 'A tab for each group, always up to date'},
+            {icon: 'work', verdict: 'After an Excel export', detail: 'A separate sheet in the file. The CSV export leaves repeats out'},
+            {icon: 'work', verdict: 'After an export', detail: 'A separate CSV file, or a table in the data feed to open in another tool'},
+          ],
+        },
+        {
+          label: 'One row per person in the main table',
+          cells: [
+            {icon: 'yes', verdict: 'New rows', detail: 'Each person, with the answers of their household'},
+            {icon: 'no', verdict: 'Not available', detail: 'All the answers of a household share one cell, separated by commas'},
+            {icon: 'no', verdict: 'Not available', detail: 'The table has one row per submission, without the repeats'},
+          ],
+        },
+        {
+          label: 'One set of columns per person',
+          cells: [
+            {icon: 'yes', verdict: 'New columns', detail: 'The members side by side, one row per household'},
+            {icon: 'no', verdict: 'Not available', detail: 'One column per question, for the whole household'},
+            {icon: 'no', verdict: 'Not available', detail: 'The table has no column for the repeats'},
+          ],
+        },
+        {
+          label: 'Count elderly IDP women with a disability',
+          cells: [
+            {icon: 'yes', verdict: 'Four filters', detail: 'On the household and the person, in the same table'},
+            {
+              icon: 'work',
+              verdict: 'Two sheets to merge first',
+              detail: 'Match _index with _parent_index in Power Query, then filter in Excel',
+            },
+            {
+              icon: 'work',
+              verdict: 'Two files to join first',
+              detail: 'Match them with PARENT_KEY. The table itself filters by sender, date and review status',
+            },
+          ],
+        },
+        {
+          label: 'Charts that count people',
+          cells: [
+            {icon: 'yes', verdict: 'In your dashboards', detail: 'Use a question from a repeat group like any other'},
+            {icon: 'no', verdict: 'Not available', detail: 'Reports and maps leave repeat groups out'},
+            {icon: 'work', verdict: 'In another tool', detail: 'Connect Excel, Power BI or R, and link the tables there'},
+          ],
+        },
+      ] satisfies {label: string; cells: {icon: 'yes' | 'work' | 'no'; verdict: string; detail: string}[]}[],
+    },
+    cta: {
+      title: 'Try it with your own repeat groups',
+      desc: 'Connect a Kobo form or import your XLSForm, and open the first group.',
+    },
+  },
   powerBiAlternative: 'Power BI alternative',
   powerBiAlternative_: {
     metaTitle: `Power BI alternative for KoboToolbox dashboards | ${appName}`,

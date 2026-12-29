@@ -19,6 +19,7 @@ const footerGroups: FooterGroupProps[] = [
     title: m.footer_.product,
     links: [
       {href: '/xlsform-editor', label: m.xlsFormEditor},
+      {href: '/xlsform-repeat-groups', label: m.repeatGroups},
       {href: '/power-bi-alternative-for-kobotoolbox', label: m.powerBiAlternative},
       {href: '/pricing', label: m.pricing},
     ],
