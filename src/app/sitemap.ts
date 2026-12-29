@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       '/pricing',
       '/xlsform-editor',
       '/xlsform-repeat-groups',
+      '/data-actions',
       '/power-bi-alternative-for-kobotoolbox',
       '/docs',
       '/blog',

@@ -25,6 +25,7 @@ import OpenInNew from '@mui/icons-material/OpenInNew'
 import DashboardIcon from '@mui/icons-material/BarChart'
 import EditNoteIcon from '@mui/icons-material/EditNote'
 import RepeatIcon from '@mui/icons-material/Repeat'
+import ActionsIcon from '@mui/icons-material/CallMerge'
 import {sectionWidth} from '@/shared/Section'
 import {MouseEvent, ReactNode, useState} from 'react'
 import {appConf} from '@/core/conf'
@@ -91,6 +92,13 @@ type FeatureLink = HeaderLink & {
 }
 
 const featureLinks: FeatureLink[] = [
+  {
+    href: '/data-actions',
+    label: m.actions,
+    desc: m.header_.actionsDesc,
+    icon: <ActionsIcon />,
+    iconBackground: 'linear-gradient(140deg, #f59e0b, #b4530a)',
+  },
   {
     href: '/xlsform-repeat-groups',
     label: m.repeatGroups,

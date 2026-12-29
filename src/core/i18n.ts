@@ -47,6 +47,7 @@ export const m = {
   header_: {
     openEditor: 'Try the open XLSForm editor',
     features: 'Features',
+    actionsDesc: 'Turn all your forms into one clean table, then into the report you send.',
     repeatGroupsDesc: 'See everything inside a begin_repeat as rows, as columns or in its own table.',
   },
   footer_: {
@@ -700,6 +701,180 @@ export const m = {
         ],
       },
     ],
+  },
+  actions: 'Actions',
+  actions_: {
+    metaTitle: `Combine survey forms and automate reports with actions | ${appName}`,
+    metaDescription:
+      'Map every form into one clean table, then reduce it to the report you send. One source of truth, and no more copy and paste every month.',
+    title: 'Write the rule once, keep your data consistent',
+    subTitle:
+      'Actions turn the submissions of all your forms into one clean table, then into the report you send. One source of truth, and no more repetitive manual work.',
+    flow: {
+      caption: 'The example of this page: two forms become one clean table, then one report.',
+      sources: [
+        {title: 'Cash form', desc: '3 submissions'},
+        {title: 'Shelter form', desc: '2 submissions'},
+      ],
+      map: 'Map',
+      unified: {title: 'Clean table', desc: '5 rows, same columns'},
+      reduce: 'Reduce',
+      report: {title: 'Report', desc: '2 rows of totals'},
+    },
+    problem: {
+      title: 'Your forms do not speak the same language',
+      desc: 'A cash form and a shelter form both ask where the household lives and who funds the help. But <b>each form has its own words for it</b>.',
+      forms: [
+        {
+          title: 'Cash form',
+          caption: 'Kharkiv is “kharkiv”, and BHA is “bhab”.',
+          table: {
+            head: ['id', 'oblast', 'donor', 'hh_size'],
+            tintedColumns: [1, 2],
+            body: [
+              ['c-101', 'kharkiv', 'bhab', '3'],
+              ['c-102', 'sumy', 'echo', '2'],
+              ['c-103', 'kharkiv', 'bhab', '4'],
+            ],
+          },
+        },
+        {
+          title: 'Shelter form',
+          caption: 'Kharkiv is “KHK”, and BHA is “usaid_bha”.',
+          table: {
+            head: ['id', 'region', 'funded_by', 'people'],
+            tintedColumns: [1, 2],
+            body: [
+              ['s-201', 'KHK', 'usaid_bha', '5'],
+              ['s-202', 'SUM', 'echo', '1'],
+            ],
+          },
+        },
+      ],
+      result:
+        'How many people did BHA help in Kharkiv? To answer, someone exports both files, renames the columns, replaces the codes, pastes the rows together and adds them up. Then <b>does it all again next month</b>. One forgotten step, and <b>two reports give two different numbers</b>.',
+    },
+    kinds: {
+      title: 'An action does this work for you',
+      desc: 'An action is <b>a rule you write once</b>, and NexusPortal applies it to all your data. There are two kinds.',
+      list: [
+        {
+          title: 'Map',
+          rule: 'One submission in, one clean row out',
+          desc: 'It <b>translates</b> each form into the same columns and the same words. The result is a <b>unified database</b>.',
+        },
+        {
+          title: 'Reduce',
+          rule: 'Many rows in, one row of totals out',
+          desc: 'It <b>groups</b> similar rows together and calculates their totals. The result is an <b>aggregated database</b>.',
+        },
+      ],
+    },
+    map: {
+      title: 'Map: translate every form into the same table',
+      desc: 'Each form has its own action, which handles <b>one submission at a time</b>. Let’s follow submission s‑201 of the shelter form.',
+      steps: {
+        title: 'What happens to s-201',
+        caption: 'Every answer lands in the standard column, with the standard word.',
+        table: {
+          head: ['Shelter form', 'The rule', 'Clean table'],
+          tintedColumns: [2],
+          body: [
+            ['(not asked)', 'Always “shelter”', 'sector: shelter'],
+            ['region: KHK', 'Becomes kharkiv', 'region: kharkiv'],
+            ['funded_by: usaid_bha', 'Becomes bha', 'donor: bha'],
+            ['people: 5', 'Keep it as it is', 'people: 5'],
+          ],
+        },
+      },
+      codeTitle: 'The same rule, as an action',
+      codeCaption: 'The action of the shelter form. The cash form has its own.',
+      output: {
+        title: 'The result: one clean table',
+        caption: 'The unified database. Both forms now use the same columns and the same words.',
+        table: {
+          head: ['from', 'sector', 'region', 'donor', 'people'],
+          tintedColumns: [2, 3],
+          body: [
+            ['c-101', 'cash', 'kharkiv', 'bha', '3'],
+            ['c-102', 'cash', 'sumy', 'echo', '2'],
+            ['c-103', 'cash', 'kharkiv', 'bha', '4'],
+            ['s-201', 'shelter', 'kharkiv', 'bha', '5'],
+            ['s-202', 'shelter', 'sumy', 'echo', '1'],
+          ],
+        },
+      },
+    },
+    reduce: {
+      title: 'Reduce: turn many rows into one total',
+      desc: 'You choose what makes a group, here <b>the region and the donor</b>. All the rows with the same region and the same donor <b>become a single row</b>.',
+      input: {
+        title: 'The clean table, in two groups',
+        caption: 'Same color, same region and same donor.',
+        table: {
+          head: ['from', 'region', 'donor', 'people'],
+          groups: [0, 0, 0, 1, 1],
+          body: [
+            ['c-101', 'kharkiv', 'bha', '3'],
+            ['c-103', 'kharkiv', 'bha', '4'],
+            ['s-201', 'kharkiv', 'bha', '5'],
+            ['c-102', 'sumy', 'echo', '2'],
+            ['s-202', 'sumy', 'echo', '1'],
+          ],
+        },
+      },
+      output: {
+        title: 'The report: one row per group',
+        caption: 'BHA helped 3 + 4 + 5 = 12 people in Kharkiv.',
+        table: {
+          head: ['region', 'donor', 'households', 'people'],
+          groups: [0, 1],
+          body: [
+            ['kharkiv', 'bha', '3', '12'],
+            ['sumy', 'echo', '2', '3'],
+          ],
+        },
+      },
+      codeTitle: 'The same rule, as an action',
+      codeCaption: 'It runs once per group: count the rows, then add up the people.',
+    },
+    truth: {
+      title: 'A single source of truth',
+      desc: 'Data is entered and corrected <b>in one place, your forms</b>. The clean table and the report are <b>calculated from them</b>, never retyped by hand.',
+      list: [
+        {
+          title: 'A new submission arrives',
+          desc: 'Its clean row is <b>added to the unified database by itself</b>.',
+        },
+        {
+          title: 'You find a mistake',
+          desc: 'Correct it once, in the form, then click Re-build. <b>The clean table and the report get the same correction</b>.',
+        },
+        {
+          title: 'A donor code changes',
+          desc: 'Change one line in the action, then click Re-build. <b>Every row follows, old and new</b>.',
+        },
+        {
+          title: 'The next report is due',
+          desc: 'Click Re-build. <b>The same calculation runs on all your data</b>, with nothing to copy or paste.',
+        },
+      ],
+    },
+    power: {
+      title: 'A lot of power, for a fair amount of complexity',
+      desc: 'Actions are probably <b>the most powerful feature of NexusPortal to keep your data consistent</b>. They are also one of the most complex: you agree on common columns, then you write each rule as a short script in TypeScript. But <b>you do that work once</b>, while copying and pasting comes back with every report.',
+      imageAlt: 'An action in the editor, with the questions of the form suggested while typing',
+      imageCaption: 'The editor suggests the questions of your form as you type, and underlines mistakes.',
+      links: [
+        {label: 'Write an action', href: '/docs/actions'},
+        {label: 'Unified database', href: '/docs/unified-database'},
+        {label: 'Aggregated database', href: '/docs/aggregated-database'},
+      ],
+    },
+    cta: {
+      title: 'Start with two forms',
+      desc: 'Pick two forms that ask the same thing in different words, and bring them together.',
+    },
   },
   repeatGroups: 'Repeat groups',
   repeatGroups_: {
