@@ -92,13 +92,6 @@ type FeatureLink = HeaderLink & {
 
 const featureLinks: FeatureLink[] = [
   {
-    href: '/xlsform-editor',
-    label: m.xlsFormEditor,
-    desc: m.xlsFormEditor_.subTitle,
-    icon: <EditNoteIcon />,
-    iconBackground: 'linear-gradient(140deg, #3b8bff, #1b4fc4)',
-  },
-  {
     href: '/xlsform-repeat-groups',
     label: m.repeatGroups,
     desc: m.header_.repeatGroupsDesc,
@@ -112,11 +105,18 @@ const featureLinks: FeatureLink[] = [
     icon: <DashboardIcon />,
     iconBackground: 'linear-gradient(140deg, #8a63e8, #4c2fa6)',
   },
+  {
+    href: '/xlsform-editor',
+    label: m.xlsFormEditor,
+    desc: m.xlsFormEditor_.subTitle,
+    icon: <EditNoteIcon />,
+    iconBackground: 'linear-gradient(140deg, #3b8bff, #1b4fc4)',
+  },
 ]
 
 const standaloneEditorLink: HeaderLink & {desc: string} = {
   href: appConf.xlsFormEditorUrl,
-  label: m.xlsFormEditor_.versions.standalone.title,
+  label: m.header_.openEditor,
   desc: m.xlsFormEditor_.versions.standalone.list[0],
   openInNew: true,
 }

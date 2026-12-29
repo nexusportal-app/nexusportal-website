@@ -45,6 +45,7 @@ export const m = {
   privacyPolicy: 'Privacy Policy',
   termOfService: 'Terms of Service',
   header_: {
+    openEditor: 'Try the open XLSForm editor',
     features: 'Features',
     repeatGroupsDesc: 'See everything inside a begin_repeat as rows, as columns or in its own table.',
   },
